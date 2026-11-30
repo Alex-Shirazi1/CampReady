@@ -62,6 +62,7 @@ async function sendToUsers(uids, { id, title, body, tripId, site }) {
       response.responses.map((r, i) => {
         const code = r.error && r.error.code;
         if (
+          code === "messaging/installation-id-not-registered" ||
           code === "messaging/registration-token-not-registered" ||
           code === "messaging/invalid-registration-token"
         ) {
