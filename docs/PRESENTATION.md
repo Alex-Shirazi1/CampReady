@@ -12,7 +12,7 @@ Use screenshots from `docs/screenshots/store/` and run the live demo on the Andr
 | 6 | Sensors | 1:30 | Alex | GPS: permission states and distance sort. Camera: profile photo, stored as a small JPEG in Firestore. |
 | 7 | Messaging | 2:00 | Atie | FCM tokens per device, two Cloud Functions, alerts preference, tap opens the trip. NotificationsBloc + BlocListener. |
 | 8 | Data and security | 1:00 | Alex | Firestore collections and the rules that keep trips private to the owner and invitees. |
-| 9 | Testing | 1:00 | Atie | 234 tests: bloc_test, repositories with mocktail, widget flows, every route rendered. |
+| 9 | Testing | 1:00 | Atie | 238 tests: bloc_test, repositories with mocktail, widget flows, every route rendered. |
 | 10 | Monetization | 1:00 | Alex | Free core; Plus at $2.99/month for multiple trips and offline summaries; booking referrals later. |
 | 11 | What's next | 1:00 | Alex | Real campground and fire-restriction data, Google Maps, iOS push with an APNs key, live trip sync. |
 | 12 | Thanks / Q&A | 1:00 | Both | |
