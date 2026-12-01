@@ -262,5 +262,15 @@ List<Widget> _aboutBody(PageControls ui) => [
     'Accounts, trips and sharing use Firebase Auth and Cloud Firestore; trip alerts use Firebase Cloud Messaging.',
     color: muted,
   ),
+  _label(
+    'Campsite photos come from Wikimedia Commons: Miguel Vieira (CC BY 2.0), Dialh (CC0), '
+    'Moppet65535 (CC BY-SA 3.0), Frank Schulenburg (CC BY-SA 3.0), Sharon Hahn Darlin (CC BY 2.0), '
+    'Aduensing (CC BY-SA 4.0), lamblukas (CC BY 2.0), danielle peña (CC BY-SA 2.0), '
+    'National Park Service (public domain), Lasthib (CC BY-SA 4.0), Oleg Alexandrov (CC BY-SA 4.0) '
+    'and Joshua Tree National Park (public domain). Photos are cropped. '
+    'Campsite names, prices and details are sample data.',
+    size: 12,
+    color: muted,
+  ),
   _button('Back to Profile', () => ui.act('Back to Profile', 'profile')),
 ];

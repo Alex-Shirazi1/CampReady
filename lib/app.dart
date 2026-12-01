@@ -221,6 +221,11 @@ class _CampReadyState extends State<CampReady> {
             title: 'CampReady',
             debugShowCheckedModeBanner: false,
             theme: campTheme(),
+            // No Android stretch when pulling past the edge; screens use
+            // pull-to-refresh instead.
+            scrollBehavior: const MaterialScrollBehavior().copyWith(
+              overscroll: false,
+            ),
             scaffoldMessengerKey: messengerKey,
             routerConfig: router,
             builder: (context, child) => ColoredBox(

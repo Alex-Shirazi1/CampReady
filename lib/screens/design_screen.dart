@@ -746,6 +746,14 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
     queryParameters: {'from': GoRouterState.of(context).uri.toString()},
   );
 
+  /// Pull to refresh on any screen: reloads the forecast and, when signed
+  /// in, trips, saved campsites, profile and alerts.
+  Future<void> _pullToRefresh() async {
+    setState(() => _forecast = null);
+    final me = user;
+    if (me != null) await _reload(me);
+  }
+
   Future<void> _reload(AppUser me) async {
     final trips = _trips;
     final notes = context.read<NotificationsBloc>();
@@ -1361,10 +1369,9 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
                     key: form,
                     child: AutofillGroup(
                       child: RefreshIndicator(
-                        notificationPredicate: (_) =>
-                            !guest && _tabRoots.contains(route),
-                        onRefresh: () => _reload(user!),
+                        onRefresh: _pullToRefresh,
                         child: ListView(
+                          physics: const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.fromLTRB(24, 12, 24, 28),
                           children: [
                             if (route == 'loading')
