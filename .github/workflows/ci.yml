@@ -1,6 +1,7 @@
-# CampReady CI: analyze, test, build web and Android, run the integration
-# test on an Android emulator, and publish logs, screenshots and a LOCAL_DEMO
-# web build to the ci-results branch. Nothing is deployed.
+# CampReady CI: analyze, test, build web and Android, click through the
+# LOCAL_DEMO web build with Playwright, run the integration test on an Android
+# emulator, and publish logs, screenshots and the LOCAL_DEMO web build to the
+# ci-results branch. Nothing is deployed.
 name: CI
 
 on:
@@ -29,6 +30,7 @@ jobs:
       tests: ${{ steps.tests.outcome }}
       web: ${{ steps.web.outcome }}
       webdemo: ${{ steps.webdemo.outcome }}
+      ui: ${{ steps.ui.outcome }}
       functions: ${{ steps.functions.outcome }}
     steps:
       - uses: actions/checkout@v4
@@ -65,6 +67,17 @@ jobs:
           set -o pipefail
           flutter build web --release --dart-define=LOCAL_DEMO=true --no-web-resources-cdn 2>&1 | tee ci-out/build-web-demo.txt
           cp -r build/web ci-out/web-demo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Web UI test (Playwright on the LOCAL_DEMO build)
+        id: ui
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+          python .github/ci/ui_test.py ci-out/web-demo docs/ROUTES.md ci-out/ui 2>&1 | tee ci-out/ui-test.txt
       - name: Build web (production)
         id: web
         continue-on-error: true
@@ -86,7 +99,7 @@ jobs:
           name: test-results
           path: ci-out
       - name: Fail if any check failed
-        if: steps.analyze.outcome != 'success' || steps.tests.outcome != 'success' || steps.web.outcome != 'success' || steps.webdemo.outcome != 'success' || steps.functions.outcome != 'success'
+        if: steps.analyze.outcome != 'success' || steps.tests.outcome != 'success' || steps.web.outcome != 'success' || steps.webdemo.outcome != 'success' || steps.ui.outcome != 'success' || steps.functions.outcome != 'success'
         run: exit 1
 
   android:
@@ -165,6 +178,7 @@ jobs:
             echo "- flutter test: ${{ needs.test.outputs.tests }}"
             echo "- web build (production): ${{ needs.test.outputs.web }}"
             echo "- web build (LOCAL_DEMO): ${{ needs.test.outputs.webdemo }}"
+            echo "- web UI test (Playwright): ${{ needs.test.outputs.ui }}"
             echo "- Cloud Functions tests: ${{ needs.test.outputs.functions }}"
             echo "- Android APK build: ${{ needs.android.outputs.apk }}"
             echo "- Android emulator integration test: ${{ needs.android.outputs.integration }}"
