@@ -1,7 +1,7 @@
 part of '../screens.dart';
 
 List<Widget> _profileHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Your profile', size: 26, weight: FontWeight.bold),
   _label(ui.plus ? 'CampReady Plus' : 'CampReady Free'),
 ];
@@ -28,7 +28,11 @@ List<Widget> _profileBody(PageControls ui) => [
   else
     _panel([
       _label('Explore Plus', weight: FontWeight.w500),
-      _label('Multiple trips and offline summaries', size: 12, color: muted),
+      _label(
+        'No booking fees, more trips, offline summaries',
+        size: 12,
+        color: muted,
+      ),
     ], onTap: () => ui.act('Explore Plus', 'premium')),
   _panel([
     _label('Downloaded trips', weight: FontWeight.w500),
@@ -47,12 +51,13 @@ List<Widget> _profileBody(PageControls ui) => [
 ];
 
 List<Widget> _editprofileHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Edit profile', size: 26, weight: FontWeight.bold),
-  _label('This name appears on your profile.'),
+  _label('Your photo and name appear on your profile.'),
 ];
 
 List<Widget> _editprofileBody(PageControls ui) => [
+  ui.profilePhoto(edit: true),
   ui.input('Display name', 'Display name', ui.userName),
   _panel([
     _label('Email', weight: FontWeight.w500),
@@ -72,7 +77,7 @@ List<Widget> _editprofileBody(PageControls ui) => [
 ];
 
 List<Widget> _profilesavedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Profile updated', size: 26, weight: FontWeight.bold),
   _label('Your saved name appears across your profile.'),
 ];
@@ -126,8 +131,12 @@ List<Widget> _premiumBody(PageControls ui) => [
     ),
   ]),
   _panel([
-    _label('Extended planning tools', weight: FontWeight.w500),
-    _label('Compare and organize upcoming stays', size: 12, color: muted),
+    _label('No booking service fee', weight: FontWeight.w500),
+    _label(
+      'Skip the \$3.99 fee on every booking request',
+      size: 12,
+      color: muted,
+    ),
   ]),
   _button('Try Plus', () => ui.act('Try Plus', 'upgrade')),
   _button('Continue with free', () => ui.act('Continue with free', 'profile')),
@@ -170,12 +179,14 @@ List<Widget> _upgradeerrorBody(PageControls ui) => [
 ];
 
 List<Widget> _upgradedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Welcome to Plus', size: 26, weight: FontWeight.bold),
-  _label('Multiple trips and offline summaries are enabled.'),
+  _label('No booking fees, multiple trips and offline summaries.'),
 ];
 
 List<Widget> _upgradedBody(PageControls ui) => [
+  if (ui.hasDraftBooking)
+    _button('Finish booking', () => ui.act('Finish booking')),
   _button('Continue planning', () => ui.act('Continue planning', 'explore')),
   _button('View all trips', () => ui.act('View all trips', 'trips')),
   _button('Downloaded summaries', () => ui.act('Downloaded summaries')),
@@ -186,7 +197,7 @@ List<Widget> _upgradedBody(PageControls ui) => [
 ];
 
 List<Widget> _subscriptionHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Your membership', size: 26, weight: FontWeight.bold),
   _label('CampReady Plus · \$2.99/month · Simulated'),
 ];
@@ -228,7 +239,7 @@ List<Widget> _cancelplusBody(PageControls ui) => [
 ];
 
 List<Widget> _pluscancelledHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Membership cancelled', size: 26, weight: FontWeight.bold),
   _label('Your saved trips and downloads remain available.'),
 ];
@@ -256,20 +267,9 @@ List<Widget> _aboutBody(PageControls ui) => [
     color: muted,
   ),
   _label(
-    'CSEN 268 · Group 2 · Atishay Jain & Alexander Shirazi\n\n'
     'Weather forecasts come live from Open-Meteo. Fire rules and closures are sample park advisories. '
     'Bookings and the Plus upgrade are simulated and never charge you. '
     'Accounts, trips and sharing use Firebase Auth and Cloud Firestore; trip alerts use Firebase Cloud Messaging.',
-    color: muted,
-  ),
-  _label(
-    'Campsite photos come from Wikimedia Commons: Miguel Vieira (CC BY 2.0), Dialh (CC0), '
-    'Moppet65535 (CC BY-SA 3.0), Frank Schulenburg (CC BY-SA 3.0), Sharon Hahn Darlin (CC BY 2.0), '
-    'Aduensing (CC BY-SA 4.0), lamblukas (CC BY 2.0), danielle peña (CC BY-SA 2.0), '
-    'National Park Service (public domain), Lasthib (CC BY-SA 4.0), Oleg Alexandrov (CC BY-SA 4.0) '
-    'and Joshua Tree National Park (public domain). Photos are cropped. '
-    'Campsite names, prices and details are sample data.',
-    size: 12,
     color: muted,
   ),
   _button('Back to Profile', () => ui.act('Back to Profile', 'profile')),

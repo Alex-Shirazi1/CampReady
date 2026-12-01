@@ -16,7 +16,7 @@ List<Widget> _tripsBody(PageControls ui) => ui.trips.isEmpty
             _label(trip.record.dates, size: 12, color: muted),
             _label(
               trip.isOwner
-                  ? '${trip.record.status} · Simulated'
+                  ? trip.record.status
                   : 'Shared by ${trip.record.ownerEmail}',
               size: 12,
               color: muted,
@@ -31,19 +31,20 @@ List<Widget> _tripsBody(PageControls ui) => ui.trips.isEmpty
       ];
 
 List<Widget> _tripHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label(ui.campsite.name, size: 26, weight: FontWeight.bold),
-  _label('Your trip · Booking is simulated'),
+  _label('Your trip', color: muted),
 ];
 
 List<Widget> _tripBody(PageControls ui) => [
+  _photo(ui.campsite.image, 170, ui.campsite.name),
   _panel([
     _label('Trip dates', weight: FontWeight.w500),
     _label(ui.tripDates),
   ], color: softGreen),
   _panel([
     _label('Booking status', weight: FontWeight.w500),
-    _label('${ui.trip?.record.status ?? 'Request pending'} · Simulated'),
+    _label(ui.trip?.record.status ?? 'Request pending'),
   ], color: softGreen),
   if (ui.showDemo)
     _panel([
@@ -95,7 +96,7 @@ List<Widget> _tripconditionsBody(PageControls ui) => [
 ];
 
 List<Widget> _tripupdatedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Dates updated', size: 26, weight: FontWeight.bold),
   _label('Your group gets a trip update with the new dates.'),
 ];
@@ -118,7 +119,7 @@ List<Widget> _tripupdatedBody(PageControls ui) => [
 ];
 
 List<Widget> _updatedplanHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Updated trip', size: 26, weight: FontWeight.bold),
   _label('Open the current saved record.'),
 ];
@@ -129,7 +130,7 @@ List<Widget> _updatedplanBody(PageControls ui) => [
 ];
 
 List<Widget> _shareHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Better with your people', size: 26, weight: FontWeight.bold),
   _label('Invite someone to view this trip.'),
 ];
@@ -159,7 +160,7 @@ List<Widget> _shareBody(PageControls ui) => [
 ];
 
 List<Widget> _sharedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Invitation sent', size: 26, weight: FontWeight.bold),
   _label(
     'They get a trip update and see this trip after signing in with that email.',
@@ -179,7 +180,7 @@ List<Widget> _sharedBody(PageControls ui) => [
 ];
 
 List<Widget> _linkcopiedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Trip link copied', size: 26, weight: FontWeight.bold),
   _label('Only people you invite by email can open it.'),
 ];
@@ -198,7 +199,7 @@ List<Widget> _linkcopiedBody(PageControls ui) => [
 ];
 
 List<Widget> _removeHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Remove this trip?', size: 26, weight: FontWeight.bold),
   _label('Only the selected trip will be removed.'),
 ];
@@ -277,7 +278,7 @@ List<Widget> _savedemptyBody(PageControls ui) => [
 List<Widget> _alertsHeader(PageControls ui) => ui.notifications.isEmpty
     ? _alertsemptyHeader(ui)
     : [
-        _button('‹ Back', ui.back),
+        _back(ui),
         _label('Trip updates', size: 26, weight: FontWeight.bold),
         _label('Updates for your trips.'),
       ];
@@ -306,7 +307,7 @@ List<Widget> _alertsBody(PageControls ui) => ui.notifications.isEmpty
       ];
 
 List<Widget> _alertdetailHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('A change to your trip', size: 26, weight: FontWeight.bold),
   _label(ui.selectedNotification?.site ?? 'Trip update'),
 ];
@@ -325,7 +326,7 @@ List<Widget> _alertdetailBody(PageControls ui) => [
 ];
 
 List<Widget> _preferencesHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Trip notifications', size: 26, weight: FontWeight.bold),
   _label('Changes apply only when you save.'),
 ];
@@ -346,7 +347,7 @@ List<Widget> _preferencesBody(PageControls ui) => [
 ];
 
 List<Widget> _preferencessavedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Preferences saved', size: 26, weight: FontWeight.bold),
   _label('Your notification choice is now saved.'),
 ];
@@ -360,7 +361,7 @@ List<Widget> _preferencessavedBody(PageControls ui) => [
 ];
 
 List<Widget> _alertsemptyHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('All quiet for now', size: 26, weight: FontWeight.bold),
   _label('You may have no trips or notifications turned off.'),
 ];

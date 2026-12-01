@@ -393,9 +393,9 @@ void photoTests() {
       verify(
         () => picker.pickImage(
           source: ImageSource.camera,
-          maxWidth: 320,
-          maxHeight: 320,
-          imageQuality: 70,
+          maxWidth: 600,
+          maxHeight: 600,
+          imageQuality: 75,
           preferredCameraDevice: CameraDevice.front,
         ),
       ).called(1);

@@ -27,14 +27,20 @@ abstract class PageControls {
 
   /// Live forecast for the current campsite (and trip dates, if any).
   Widget forecast({bool details = false});
-  Widget profilePhoto();
+  /// The member's picture. With [edit], also take, choose and remove buttons.
+  Widget profilePhoto({bool edit = false});
 
   Campsite get campsite;
   TripView? get trip;
   String get tripDates;
   String get draftDates;
   String? get bookingError;
-  String get bookingTotal;
+
+  /// Price breakdown for the review screen as (item, amount), ending in Total.
+  List<(String, String)> get priceLines;
+
+  /// True while a new booking (campsite and dates) is waiting to be sent.
+  bool get hasDraftBooking;
   bool get alertsOn;
   String get userName;
   String get userEmail;
@@ -151,9 +157,19 @@ Widget _button(String label, VoidCallback onPressed) => FilledButton(
   child: Text(label, textAlign: TextAlign.center),
 );
 
+/// Small back link at the top left (instead of a full-width button).
 Widget _back(PageControls ui) => Align(
   alignment: Alignment.centerLeft,
-  child: TextButton(onPressed: ui.back, child: const Text('‹ Back')),
+  child: TextButton.icon(
+    onPressed: ui.back,
+    style: TextButton.styleFrom(
+      foregroundColor: forest,
+      padding: const EdgeInsets.fromLTRB(0, 8, 12, 8),
+      textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+    ),
+    icon: const Icon(Icons.arrow_back_ios_new, size: 16),
+    label: const Text('Back'),
+  ),
 );
 
 Widget _photo(String path, double height, String label) => ClipRRect(

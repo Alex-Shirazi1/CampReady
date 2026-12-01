@@ -26,6 +26,9 @@ class ExploreCubit extends Cubit<ExploreState> {
   List<Campsite> get matches =>
       campsiteRepository.all.where(state.filters.matches).toList();
 
+  /// The last GPS position as (latitude, longitude), for the map.
+  (double, double)? here;
+
   /// Reads the GPS position and sorts campsites by distance.
   Future<LocationStatus> locate() async {
     emit(state.copyWith(location: LocationStatus.locating));
@@ -40,6 +43,7 @@ class ExploreCubit extends Cubit<ExploreState> {
       );
       return result.status;
     }
+    here = (result.latitude!, result.longitude!);
     final distances = {
       for (final site in campsiteRepository.all)
         site.id: locationRepository.milesBetween(

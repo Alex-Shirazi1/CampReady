@@ -104,10 +104,10 @@ const moreCampsites = [
     siteType: 'RV',
     maxGuests: 6,
     petFriendly: true,
-    conditionsKnown: false,
-    fireRule: 'Fire rules not confirmed',
-    fireDetail: 'We couldn’t confirm current fire rules for this site. Check with the host before travelling.',
-    closures: 'Closure notices are unavailable for this site.',
+    conditionsKnown: true,
+    fireRule: 'Campfires allowed in fire rings',
+    fireDetail: 'Fires in the rings at each site only. Keep water nearby and put fires out completely.',
+    closures: 'No trail or road closures reported near this campsite.',
   ),
   Campsite(
     id: 'fogline-bluffs',
@@ -155,10 +155,10 @@ const moreCampsites = [
     siteType: 'Tent',
     maxGuests: 6,
     petFriendly: false,
-    conditionsKnown: false,
-    fireRule: 'Fire rules not confirmed',
-    fireDetail: 'We couldn’t confirm current fire rules for this site. Check with the host before travelling.',
-    closures: 'Closure notices are unavailable for this site.',
+    conditionsKnown: true,
+    fireRule: 'Fire ban in effect · No campfires',
+    fireDetail: 'Dry season in the park. No wood or charcoal fires; gas stoves only.',
+    closures: 'No trail or road closures reported near this campsite.',
   ),
   Campsite(
     id: 'driftwood-dunes',
@@ -223,10 +223,10 @@ const moreCampsites = [
     siteType: 'Tent',
     maxGuests: 2,
     petFriendly: true,
-    conditionsKnown: false,
-    fireRule: 'Fire rules not confirmed',
-    fireDetail: 'We couldn’t confirm current fire rules for this site. Check with the host before travelling.',
-    closures: 'Closure notices are unavailable for this site.',
+    conditionsKnown: true,
+    fireRule: 'No campfire restrictions',
+    fireDetail: 'Campfires are allowed in the fire ring. Keep a bucket of water nearby and put fires out completely.',
+    closures: 'No trail or road closures reported near this campsite.',
   ),
   Campsite(
     id: 'desert-star',
@@ -247,8 +247,32 @@ const moreCampsites = [
   ),
 ];
 
+/// Sunset Ridge as shown in the app, with confirmed sample conditions.
+/// (Tests keep the original entry with unknown conditions.)
+const _sunsetRidgeConfirmed = Campsite(
+  id: 'sunset-ridge',
+  name: 'Sunset Ridge',
+  area: 'Boulder Creek, California',
+  image: 'assets/images/5b5ffeae6b8241ad.png',
+  description: 'Open mountain views, RV-friendly spaces and room for up to 4 travelers.',
+  latitude: 37.1263,
+  longitude: -122.1222,
+  pricePerNight: 55,
+  siteType: 'RV',
+  maxGuests: 4,
+  petFriendly: false,
+  conditionsKnown: true,
+  fireRule: 'No campfire restrictions',
+  fireDetail: 'Campfires are allowed in the fire rings. Keep a bucket of water nearby and put fires out completely.',
+  closures: 'No trail or road closures reported near this campsite.',
+);
+
 /// Every campsite in the app: the original two, then the rest.
-const allCampsites = [...campsiteCatalog, ...moreCampsites];
+final allCampsites = <Campsite>[
+  campsiteCatalog.first,
+  _sunsetRidgeConfirmed,
+  ...moreCampsites,
+];
 
 /// Campsite catalog plus each user's saved campsites in Firestore.
 class CampsiteRepository {

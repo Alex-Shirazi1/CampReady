@@ -159,6 +159,21 @@ class StreamToListenable extends ChangeNotifier {
   }
 }
 
+/// The five bottom-tab pages (and their empty states).
+const tabPages = {
+  'explore',
+  'guest',
+  'trips',
+  'tripsempty',
+  'saved',
+  'savedempty',
+  'alerts',
+  'alertsempty',
+  'profile',
+  'profileplus',
+  'profileupdated',
+};
+
 GoRouter buildRouter({
   required String initialLocation,
   required AuthBloc auth,
@@ -175,8 +190,16 @@ GoRouter buildRouter({
         from: state.uri.queryParameters['from'],
       );
 
-  GoRoute page(CampPage screen, String path) =>
-      GoRoute(path: path, name: screen.route, builder: builder(screen));
+  // Tab pages swap instantly so the tab bar highlight can slide across.
+  GoRouterPageBuilder instant(CampPage screen) =>
+      (context, state) => NoTransitionPage<void>(
+        key: state.pageKey,
+        child: builder(screen)(context, state),
+      );
+
+  GoRoute page(CampPage screen, String path) => tabPages.contains(screen.route)
+      ? GoRoute(path: path, name: screen.route, pageBuilder: instant(screen))
+      : GoRoute(path: path, name: screen.route, builder: builder(screen));
 
   final pages = {for (final p in campPages) p.route: p};
   CampPage named(String route) => pages[route]!;
@@ -278,7 +301,7 @@ GoRouter buildRouter({
       GoRoute(
         path: '/trips',
         name: 'trips',
-        builder: builder(named('trips')),
+        pageBuilder: instant(named('trips')),
         routes: [
           GoRoute(
             path: ':tripId',

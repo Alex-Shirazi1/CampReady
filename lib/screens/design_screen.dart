@@ -23,13 +23,16 @@ import '../repositories/campsite_repository.dart';
 import '../repositories/location_repository.dart';
 import '../repositories/notification_repository.dart';
 import '../repositories/photo_repository.dart';
+import '../repositories/profile_repository.dart';
 import '../repositories/trip_repository.dart';
 import '../repositories/weather_repository.dart';
 import '../router.dart';
 import '../screens.dart';
 import '../services/services.dart';
 import '../theme.dart';
+import 'photo_crop.dart';
 import 'splash_view.dart';
+import 'tab_bar.dart';
 
 /// Renders one [CampPage] and connects its buttons to the blocs.
 class DesignScreen extends StatefulWidget {
@@ -53,6 +56,116 @@ class DesignScreen extends StatefulWidget {
   @override
   State<DesignScreen> createState() => _DesignScreenState();
 }
+
+/// Booking service fee in cents. CampReady Plus waives it.
+const serviceFeeCents = 399;
+
+String _money(int cents) => '\$${(cents / 100).toStringAsFixed(2)}';
+
+/// Pages without the tab bar: sign-in and onboarding, plus focused steps
+/// (dates, review, checkout, confirm dialogs) that shouldn't be left halfway.
+const _noTabs = {
+  'guide',
+  'states',
+  'splash',
+  'splash-ready',
+  'welcome',
+  'signin',
+  'signinfilled',
+  'signinerror',
+  'signup',
+  'signupfilled',
+  'signuperror',
+  'forgot',
+  'resetsent',
+  'location',
+  'denied',
+  'authgate',
+  'loading',
+  'location-permission',
+  'dates',
+  'dateerror',
+  'choose-your-dates',
+  'choose-a-checkout-date',
+  'checkout-must-follow-arrival',
+  'those-dates-are-unavailable',
+  'review',
+  'ridgereview',
+  'notifprompt',
+  'upgrade',
+  'upgradeerror',
+  'demo-payment-response',
+  'signout',
+  'remove',
+  'cancelplus',
+};
+
+/// Where Back goes: the screen above this one in the app. The first entry
+/// is used when needed; any of them counts when it is the screen underneath.
+/// Screens not listed (a campsite, Plus) go back to wherever you came from.
+const _parents = <String, List<String>>{
+  // Explore
+  'search': ['explore'],
+  'searchguest': ['guest'],
+  'filters': ['explore', 'guest'],
+  'map': ['explore', 'guest'],
+  'matching-campsites': ['filters', 'explore'],
+  'no-matching-campsites': ['filters', 'explore'],
+  // A campsite
+  'detailsaved': ['detail'],
+  'conditions': ['detail'],
+  'weather': ['conditions', 'detail'],
+  'fire': ['conditions', 'detail'],
+  'closures': ['conditions', 'detail'],
+  'unknown': ['detail'],
+  'unknownretry': ['detail'],
+  'dates': ['detail'],
+  'dateerror': ['detail'],
+  'choose-your-dates': ['detail'],
+  'choose-a-checkout-date': ['detail'],
+  'checkout-must-follow-arrival': ['detail'],
+  'those-dates-are-unavailable': ['detail'],
+  'review': ['dates', 'detail'],
+  'request-not-sent': ['review'],
+  'confirmed': ['trips'],
+  // A trip
+  'trip': ['trips', 'alertdetail', 'alerts'],
+  'tripconditions': ['trip'],
+  'tripupdated': ['trip'],
+  'updatedplan': ['trip'],
+  'share': ['trip'],
+  'shared': ['trip'],
+  'linkcopied': ['trip'],
+  'remove': ['trip'],
+  'booking-response': ['trip'],
+  'your-camping-group': ['trip'],
+  'you-re-invited': ['trip'],
+  'you-joined-the-trip': ['trip'],
+  'invitation-declined': ['trips'],
+  'invitation-not-sent': ['trip'],
+  'downloaded': ['trip', 'downloaded-summaries'],
+  'save-for-offline-use': ['trip'],
+  'download-failed': ['save-for-offline-use', 'trip'],
+  'ready-for-offline-use': ['trip'],
+  'your-offline-copy-is-older': ['trip'],
+  // Alerts and profile
+  'alertdetail': ['alerts'],
+  'preferences': ['profile', 'trip', 'tripconditions'],
+  'preferencessaved': ['profile'],
+  'editprofile': ['profile'],
+  'profilesaved': ['profile'],
+  'enter-a-display-name': ['editprofile'],
+  'subscription': ['profile'],
+  'cancelplus': ['subscription'],
+  'pluscancelled': ['profile'],
+  'upgrade': ['premium', 'review'],
+  'upgraded': ['profile'],
+  'upgradeerror': ['upgrade'],
+  'about': ['profile'],
+  'signout': ['profile'],
+  'downloaded-summaries': ['profile'],
+  'no-downloaded-trips': ['profile'],
+};
 
 const _tabRoots = {
   'explore',
@@ -137,11 +250,28 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
   String? get bookingError => _booking.state.error;
 
   @override
-  String get bookingTotal {
+  List<(String, String)> get priceLines {
     final stay = _booking.state.stay;
-    if (stay == null) return 'Choose dates to see the total';
-    final price = campsite.pricePerNight;
-    return '${stay.nightsLabel} × \$$price = \$${stay.nights * price} · Simulated, no charge';
+    if (stay == null) return const [];
+    final nightly = campsite.pricePerNight;
+    final stayCents = stay.nights * nightly * 100;
+    final taxCents = stayCents ~/ 10;
+    final feeCents = plus ? 0 : serviceFeeCents;
+    return [
+      ('\$$nightly × ${stay.nightsLabel}', _money(stayCents)),
+      ('Taxes (10%)', _money(taxCents)),
+      (
+        plus ? 'Service fee · waived with Plus' : 'CampReady service fee',
+        _money(feeCents),
+      ),
+      ('Total', _money(stayCents + taxCents + feeCents)),
+    ];
+  }
+
+  @override
+  bool get hasDraftBooking {
+    final state = _booking.state;
+    return state.siteId != null && state.stay != null && !state.isEditing;
   }
 
   @override
@@ -275,6 +405,17 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
 
   @override
   void back() {
+    final parents = _parents[route];
+    if (parents != null) {
+      final below = _screenBelow();
+      if (below != null &&
+          parents.any((p) => p == below || _resolve(p) == below)) {
+        context.pop();
+      } else {
+        _goUp(parents.first);
+      }
+      return;
+    }
     if (context.canPop()) {
       context.pop();
     } else {
@@ -282,8 +423,35 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
     }
   }
 
-  void notice(String text) =>
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  /// Route name of the screen under this one, if there is one.
+  String? _screenBelow() {
+    final matches = GoRouter.of(
+      context,
+    ).routerDelegate.currentConfiguration.matches;
+    if (matches.length < 2) return null;
+    final below = matches[matches.length - 2].route;
+    return below is GoRoute ? below.name : null;
+  }
+
+  /// Opens a parent screen that isn't underneath this one.
+  void _goUp(String parent) {
+    final name = _resolve(parent);
+    if (_tabRoots.contains(name)) {
+      _goRoot(name);
+      return;
+    }
+    final params = _params(name);
+    if (tripRoutes.contains(name) && params.isEmpty) {
+      _goRoot('trips');
+      return;
+    }
+    context.goNamed(name, pathParameters: params);
+  }
+
+  // The newest message replaces any that is still showing.
+  void notice(String text) => ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(text)));
 
   // ---- actions ----
 
@@ -292,6 +460,11 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
     // Dialogs show their own UI, so they skip the busy indicator.
     if (label == 'Choose dates' || label == 'Choose a valid range') {
       unawaited(_pickDates());
+      return;
+    }
+    // Free plan: show the service fee and offer Plus before booking.
+    if (label == 'Request to book' && !plus) {
+      unawaited(_offerPlus());
       return;
     }
     unawaited(_run(() => _perform(label, target)));
@@ -414,6 +587,12 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       case 'Allow location' || 'Use my current location':
         await _locate();
         return;
+      case 'Locate on map':
+        final status = await _explore.locate();
+        if (mounted && status != LocationStatus.granted) {
+          notice(locationMessage);
+        }
+        return;
       case 'Try location again':
         // Check again first: the user may have just turned it on.
         final status = await _explore.locate();
@@ -513,6 +692,14 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
         return;
       case 'Request to book':
         await _book();
+        return;
+      case 'Finish booking':
+        final siteId = _booking.state.siteId;
+        if (siteId == null || !hasDraftBooking) {
+          _goRoot('explore');
+        } else {
+          _goSite(siteId, 'review');
+        }
         return;
       case 'View trip' || 'Return to trip' || 'Back to my trip':
         final current = trip;
@@ -681,8 +868,23 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
           camera: label == 'Take photo',
         );
         if (photo == null) return;
-        await _profile.setPhoto(me.uid, photo);
+        if (!mounted) return;
+        // Let the member center the photo in its circle before saving.
+        final crop = await Navigator.of(context).push<PhotoCrop>(
+          MaterialPageRoute(
+            fullscreenDialog: true,
+            builder: (_) =>
+                PhotoCropPage(image: MemoryImage(base64Decode(photo))),
+          ),
+        );
+        if (crop == null) return;
+        await _profile.setPhoto(me.uid, photo, crop: crop);
         if (mounted) notice('Profile photo saved.');
+        return;
+      case 'Remove photo':
+        if (me == null) return;
+        await _profile.setPhoto(me.uid, '');
+        if (mounted) notice('Profile photo removed.');
         return;
 
       // Plus (simulated)
@@ -837,6 +1039,40 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       return;
     }
     goTo('review');
+  }
+
+  /// Asks a free member to keep the service fee or try Plus, then books.
+  Future<void> _offerPlus() async {
+    if (busy) return;
+    // Over the free trip limit, booking shows the Plus page instead.
+    if (_trips.state.ownedCount >= 1 || _booking.state.stay == null) {
+      return _run(_book);
+    }
+    final fee = _money(serviceFeeCents);
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text('Skip the $fee service fee?'),
+        content: const Text(
+          'CampReady Plus members never pay the booking fee. Plus also adds '
+          'more trips and offline summaries for \$2.99 a month.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'book'),
+            child: const Text('Book with fee'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
+            onPressed: () => Navigator.pop(context, 'plus'),
+            child: const Text('Try Plus'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (choice == 'plus') goTo('upgrade');
+    if (choice == 'book') await _run(_book);
   }
 
   Future<void> _book() async {
@@ -1033,8 +1269,11 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
 
   @override
   Widget areaMap() => CampsiteMap(
-    onRedwood: () => _goSite('redwood-grove'),
-    onSunset: () => _goSite('sunset-ridge'),
+    sites: results.isEmpty ? _sites.all : results,
+    here: _explore.here,
+    distanceLabel: distanceLabel,
+    onOpen: (site) => _goSite(site.id),
+    onLocate: () => act('Locate on map'),
   );
 
   @override
@@ -1059,11 +1298,8 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
   );
 
   @override
-  Widget profilePhoto() {
+  Widget profilePhoto({bool edit = false}) {
     final photo = _profile.state.photo;
-    final initials = guest
-        ? '?'
-        : userName.trim().split(RegExp(r'\s+')).map((w) => w[0]).take(2).join();
     ImageProvider? image;
     if (photo != null && photo.isNotEmpty) {
       try {
@@ -1072,23 +1308,35 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
         image = null;
       }
     }
+    final avatar = image == null
+        // Default picture until the member adds their own.
+        ? const CircleAvatar(
+            radius: 36,
+            backgroundColor: softGreen,
+            child: Icon(Icons.person_rounded, size: 44, color: forest),
+          )
+        : CroppedPhoto(
+            image: image,
+            size: 72,
+            crop: _profile.state.settings.photoCrop,
+          );
+    // The profile shows the picture; Edit profile has the photo buttons.
+    if (!edit) {
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: Semantics(
+          button: true,
+          label: 'Edit profile photo',
+          child: GestureDetector(
+            onTap: guest ? null : () => goTo('editprofile'),
+            child: avatar,
+          ),
+        ),
+      );
+    }
     return Row(
       children: [
-        CircleAvatar(
-          radius: 36,
-          backgroundColor: softGreen,
-          backgroundImage: image,
-          child: image == null
-              ? Text(
-                  initials.toUpperCase(),
-                  style: const TextStyle(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: forest,
-                  ),
-                )
-              : null,
-        ),
+        avatar,
         const SizedBox(width: 16),
         Expanded(
           child: Column(
@@ -1104,11 +1352,61 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
                 icon: const Icon(Icons.photo_library_outlined),
                 label: const Text('Choose photo'),
               ),
+              if (image != null)
+                TextButton.icon(
+                  onPressed: () => act('Remove photo'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                  icon: const Icon(Icons.delete_outline),
+                  label: const Text('Remove photo'),
+                ),
             ],
           ),
         ),
       ],
     );
+  }
+
+  static const _weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  String _dayLabel(DateTime day) => '${_weekdays[day.weekday - 1]} ${day.day}';
+
+  String _shortDate(DateTime day) => '${_months[day.month - 1]} ${day.day}';
+
+  /// The first day a forecast for [day] is published.
+  DateTime _forecastOpens(DateTime day) => DateTime(
+    day.year,
+    day.month,
+    day.day - (WeatherRepository.forecastDays - 1),
+  );
+
+  /// Trip days after the last forecast day (beyond the 16-day window).
+  List<DateTime> _laterDays(Forecast f, Stay? stay) {
+    if (!f.forTrip || stay == null || f.days.isEmpty) return const [];
+    final last = f.days.last.date;
+    return [
+      for (
+        var day = DateTime(last.year, last.month, last.day + 1);
+        !day.isAfter(stay.checkOut);
+        day = DateTime(day.year, day.month, day.day + 1)
+      )
+        day,
+    ];
   }
 
   @override
@@ -1147,6 +1445,7 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
         if (!snapshot.hasData) return _ForecastShimmer(details: details);
         final f = snapshot.data!;
         final when = f.forTrip ? 'Your dates' : 'Next 3 days';
+        final later = _laterDays(f, stay);
         if (!details) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1212,9 +1511,46 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
                         ],
                       ),
                     ),
+                  // Trip days past the forecast window fill in later.
+                  for (final day in later)
+                    Container(
+                      width: 96,
+                      margin: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: softGreen,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: outline),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _dayLabel(day),
+                            style: const TextStyle(fontSize: 12, color: muted),
+                          ),
+                          const Text(
+                            'Forecast',
+                            style: TextStyle(fontWeight: FontWeight.w500),
+                          ),
+                          Text(
+                            'from ${_shortDate(_forecastOpens(day))}',
+                            style: const TextStyle(fontWeight: FontWeight.w500),
+                          ),
+                        ],
+                      ),
+                    ),
                 ],
               ),
             ),
+            if (later.isNotEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  'Forecasts reach 16 days ahead. The rest of your trip fills in as it gets closer.',
+                  style: TextStyle(fontSize: 12, color: muted),
+                ),
+              ),
             const SizedBox(height: 12),
             Container(
               width: double.infinity,
@@ -1238,7 +1574,10 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
 
   // ---- layout ----
 
-  int get _selectedTab => route.contains('saved')
+  // Pages outside the five tabs keep the tab you came from.
+  int get _selectedTab => route == 'explore' || route == 'guest'
+      ? 0
+      : route.startsWith('saved')
       ? 2
       : route.startsWith('trip')
       ? 1
@@ -1246,7 +1585,7 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       ? 3
       : route.startsWith('profile')
       ? 4
-      : 0;
+      : CampTabBar.last;
 
   void _onAuth(BuildContext context, AuthState state) {
     if (state is AuthFailure) {
@@ -1282,7 +1621,7 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
     final waitingForTrip =
         widget.tripId != null && trip == null && !tripsState.isLoaded;
     final working = busy || auth is AuthLoading;
-    final showTabs = widget.screen.tabs || _tabRoots.contains(route);
+    final showTabs = !_noTabs.contains(route);
     final authRoute =
         route.startsWith('signin') ||
         route.startsWith('signup') ||
@@ -1292,29 +1631,11 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       absorbing: working,
       child: Scaffold(
         bottomNavigationBar: showTabs && route != 'welcome'
-            ? NavigationBar(
-                height: 78,
-                backgroundColor: Colors.white,
-                indicatorColor: softGreen,
-                selectedIndex: _selectedTab,
-                onDestinationSelected: _tab,
-                destinations: [
-                  for (final entry in [
-                    'Explore',
-                    'Trips',
-                    'Saved',
-                    'Alerts',
-                    'Profile',
-                  ].asMap().entries)
-                    NavigationDestination(
-                      icon: Image.asset(
-                        widget.screen.tabAssets[entry.key],
-                        width: 18,
-                        height: 18,
-                      ),
-                      label: entry.value,
-                    ),
-                ],
+            ? CampTabBar(
+                selected: _selectedTab,
+                onSelect: _tab,
+                icons: widget.screen.tabAssets,
+                labels: const ['Explore', 'Trips', 'Saved', 'Alerts', 'Profile'],
               )
             : null,
         body: SafeArea(
@@ -1438,11 +1759,22 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
         ),
       ),
     );
-    if (!authRoute) return scaffold;
+    // The system back gesture does the same as the Back button: previous
+    // screen, or Explore when there is none, instead of closing the app.
+    // Tab screens and Welcome still close the app as usual.
+    final page = PopScope(
+      canPop:
+          context.canPop() || _tabRoots.contains(route) || route == 'welcome',
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) back();
+      },
+      child: scaffold,
+    );
+    if (!authRoute) return page;
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) => previous is AuthLoading,
       listener: _onAuth,
-      child: scaffold,
+      child: page,
     );
   }
 }

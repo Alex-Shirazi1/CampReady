@@ -54,6 +54,7 @@ class ProfileCubit extends Cubit<ProfileState> {
           alertsEnabled: enabled,
           plus: state.settings.plus,
           photo: state.settings.photo,
+          photoCrop: state.settings.photoCrop,
         ),
       ),
     );
@@ -80,19 +81,25 @@ class ProfileCubit extends Cubit<ProfileState> {
           alertsEnabled: state.settings.alertsEnabled,
           plus: plus,
           photo: state.settings.photo,
+          photoCrop: state.settings.photoCrop,
         ),
       ),
     );
   }
 
-  Future<void> setPhoto(String uid, String photo) async {
-    await profileRepository.setPhoto(uid, photo);
+  Future<void> setPhoto(
+    String uid,
+    String photo, {
+    PhotoCrop crop = PhotoCrop.none,
+  }) async {
+    await profileRepository.setPhoto(uid, photo, crop);
     emit(
       state.copyWith(
         settings: ProfileSettings(
           alertsEnabled: state.settings.alertsEnabled,
           plus: state.settings.plus,
           photo: photo,
+          photoCrop: crop,
         ),
       ),
     );

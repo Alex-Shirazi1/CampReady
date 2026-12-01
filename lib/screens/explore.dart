@@ -122,7 +122,7 @@ List<Widget> _searchBody(PageControls ui) => [
 ];
 
 List<Widget> _filtersHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Your kind of trip', size: 26, weight: FontWeight.bold),
   _label('Selections stay together until you reset them.'),
 ];
@@ -140,12 +140,16 @@ List<Widget> _filtersBody(PageControls ui) => [
 List<Widget> _mapHeader(PageControls ui) => [
   _back(ui),
   _label('Find a place on the map', size: 26, weight: FontWeight.bold),
-  _label('Santa Cruz & the surrounding mountains', color: muted),
+  _label('Campsites across California', color: muted),
 ];
 
 List<Widget> _mapBody(PageControls ui) => [
   ui.areaMap(),
-  _label('Illustrative map · Select a campsite below', size: 12, color: muted),
+  _label(
+    'Tap a pin to preview a campsite. Drag to move, pinch to zoom.',
+    size: 12,
+    color: muted,
+  ),
   for (final site in ui.results)
     _panel([
       _label('${site.name}  ›', weight: FontWeight.w500),

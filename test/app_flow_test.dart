@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:campready/app.dart';
 import 'package:campready/repositories/campsite_repository.dart';
 import 'package:campready/screens/splash_view.dart';
+import 'package:campready/screens/tab_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -253,7 +254,7 @@ void main() {
       );
       await tester.tap(
         find.descendant(
-          of: find.byType(NavigationBar),
+          of: find.byType(CampTabBar),
           matching: find.text('Trips'),
         ),
       );
@@ -272,12 +273,21 @@ void main() {
       final (services, user) = await signedIn();
       final photo = FakePhoto();
       when(() => photo.pick(camera: true)).thenAnswer((_) async => pixel);
-      await pumpApp(tester, services, route: '/profile', photo: photo);
-      expect(find.text('O'), findsOneWidget);
+      await pumpApp(tester, services, route: '/editprofile', photo: photo);
+      expect(find.byIcon(Icons.person_rounded), findsOneWidget);
+      expect(find.text('Remove photo'), findsNothing);
       await tap(tester, 'Take photo');
+      expect(find.text('Move and scale'), findsOneWidget);
+      await tap(tester, 'Use photo');
       expect(find.text('Profile photo saved.'), findsOneWidget);
-      expect(find.text('O'), findsNothing);
+      expect(find.byIcon(Icons.person_rounded), findsNothing);
       expect((await services.firestore.userSettings(user.uid))['photo'], pixel);
+
+      await tap(tester, 'Remove photo');
+      expect(find.text('Profile photo removed.'), findsOneWidget);
+      expect(find.byIcon(Icons.person_rounded), findsOneWidget);
+      expect(find.text('Remove photo'), findsNothing);
+      expect((await services.firestore.userSettings(user.uid))['photo'], '');
     });
 
     testWidgets('a denied camera shows why and saves nothing', (tester) async {
@@ -288,7 +298,7 @@ void main() {
           'Camera access is off. Allow it in Settings to take a photo.',
         ),
       );
-      await pumpApp(tester, services, route: '/profile', photo: photo);
+      await pumpApp(tester, services, route: '/editprofile', photo: photo);
       await tap(tester, 'Take photo');
       expect(find.textContaining('Camera access is off'), findsOneWidget);
       expect(
@@ -301,10 +311,10 @@ void main() {
       final (services, _) = await signedIn();
       final photo = FakePhoto();
       when(() => photo.pick(camera: false)).thenAnswer((_) async => null);
-      await pumpApp(tester, services, route: '/profile', photo: photo);
+      await pumpApp(tester, services, route: '/editprofile', photo: photo);
       await tap(tester, 'Choose photo');
       expect(find.text('Profile photo saved.'), findsNothing);
-      expect(find.text('O'), findsOneWidget);
+      expect(find.byIcon(Icons.person_rounded), findsOneWidget);
     });
   });
 
@@ -325,11 +335,13 @@ void main() {
       expect(find.text('Nov 12–14, 2026'), findsOneWidget);
       await tap(tester, 'Use selected dates');
       expect(screenOf(tester), 'review');
-      expect(
-        find.text(r'2 nights × $65 = $130 · Simulated, no charge'),
-        findsOneWidget,
-      );
+      expect(find.text(r'$65 × 2 nights'), findsOneWidget);
+      expect(find.text(r'$13.00'), findsOneWidget);
+      expect(find.text(r'$3.99'), findsOneWidget);
+      expect(find.text(r'$146.99'), findsOneWidget);
       await tap(tester, 'Request to book');
+      expect(find.text(r'Skip the $3.99 service fee?'), findsOneWidget);
+      await tap(tester, 'Book with fee');
       expect(screenOf(tester), 'confirmed');
       final trips = await services.firestore.tripsForUser(user.uid, user.email);
       expect(
@@ -341,6 +353,32 @@ void main() {
       expect(screenOf(tester), 'trip');
       expect(tripOf(tester), trips.single.id);
       expect(find.text('Nov 12–14, 2026'), findsOneWidget);
+    });
+
+    testWidgets('Plus members book with no service fee', (tester) async {
+      final (services, user) = await signedIn();
+      await services.firestore.updateUserSettings(user.uid, {'plan': 'plus'});
+      await pumpApp(tester, services, route: '/campsite/redwood-grove');
+      await tap(tester, 'Check availability');
+      await pickRange(tester, 12, 14);
+      await tap(tester, 'Use selected dates');
+      expect(find.text('Service fee · waived with Plus'), findsOneWidget);
+      expect(find.text(r'$143.00'), findsOneWidget);
+      await tap(tester, 'Request to book');
+      expect(find.text('Book with fee'), findsNothing);
+      expect(screenOf(tester), 'confirmed');
+    });
+
+    testWidgets('the fee popup can lead to Plus', (tester) async {
+      final (services, _) = await signedIn();
+      await pumpApp(tester, services, route: '/campsite/redwood-grove');
+      await tap(tester, 'Check availability');
+      await pickRange(tester, 12, 14);
+      await tap(tester, 'Use selected dates');
+      await tap(tester, 'Request to book');
+      await tester.tap(find.widgetWithText(FilledButton, 'Try Plus'));
+      await tester.pumpAndSettle();
+      expect(screenOf(tester), 'upgrade');
     });
 
     testWidgets('the free plan allows one trip, then shows Plus', (
@@ -393,6 +431,44 @@ void main() {
       await tap(tester, 'Use selected dates');
       expect(find.text('This trip was removed.'), findsOneWidget);
       expect(screenOf(tester), 'dates');
+    });
+  });
+
+  group('Back', () {
+    testWidgets('Back walks up to the parent screens of a trip', (
+      tester,
+    ) async {
+      final (services, user) = await signedIn();
+      final trip = await services.firestore.createTrip(
+        TripRecord(
+          id: TripRecord.idFor(user.uid, 'Redwood Grove'),
+          ownerUid: user.uid,
+          ownerEmail: user.email,
+          site: 'Redwood Grove',
+          siteId: 'redwood-grove',
+          dates: 'Nov 12–14, 2026',
+          stay: Stay(DateTime(2026, 11, 12), DateTime(2026, 11, 14)),
+        ),
+      );
+      await pumpApp(
+        tester,
+        services,
+        route: '/trips/${trip.id}/tripconditions',
+      );
+      expect(screenOf(tester), 'tripconditions');
+      await tap(tester, 'Back');
+      expect(screenOf(tester), 'trip');
+      await tap(tester, 'Back');
+      expect(screenOf(tester), 'trips');
+    });
+
+    testWidgets('Back opens the parent when it is not underneath', (
+      tester,
+    ) async {
+      final (services, _) = await signedIn();
+      await pumpApp(tester, services, route: '/editprofile');
+      await tap(tester, 'Back');
+      expect(screenOf(tester), 'profile');
     });
   });
 }

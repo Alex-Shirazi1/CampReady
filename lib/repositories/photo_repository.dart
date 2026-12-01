@@ -19,9 +19,10 @@ class PhotoRepository {
     try {
       file = await _picker.pickImage(
         source: camera ? ImageSource.camera : ImageSource.gallery,
-        maxWidth: 320,
-        maxHeight: 320,
-        imageQuality: 70,
+        // Big enough to crop on screen, small enough for the user document.
+        maxWidth: 600,
+        maxHeight: 600,
+        imageQuality: 75,
         preferredCameraDevice: CameraDevice.front,
       );
     } on PlatformException catch (e) {

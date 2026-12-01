@@ -45,7 +45,7 @@ List<Widget> _guideBody(PageControls ui) => [
 ];
 
 List<Widget> _statesHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Alternative paths', size: 26, weight: FontWeight.bold),
   _label('Demonstrate recovery from the corresponding journeys.'),
 ];

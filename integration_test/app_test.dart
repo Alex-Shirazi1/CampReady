@@ -78,11 +78,9 @@ void main() {
     expect(find.text(label), findsOneWidget);
 
     await tap(tester, 'Use selected dates');
-    expect(
-      find.text(r'2 nights × $65 = $130 · Simulated, no charge'),
-      findsOneWidget,
-    );
+    expect(find.text(r'$146.99'), findsOneWidget);
     await tap(tester, 'Request to book');
+    await tap(tester, 'Book with fee');
     expect(find.text('Request sent'), findsOneWidget);
 
     await tap(tester, 'View trip');

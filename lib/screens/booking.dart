@@ -1,7 +1,7 @@
 part of '../screens.dart';
 
 List<Widget> _datesHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Choose your dates', size: 26, weight: FontWeight.bold),
   _label(ui.campsite.name),
 ];
@@ -36,7 +36,7 @@ List<Widget> _datesBody(PageControls ui) => [
 ];
 
 List<Widget> _dateerrorHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Choose upcoming dates', size: 26, weight: FontWeight.bold),
   _label('Past dates can’t be booked. Your trip has not changed.'),
 ];
@@ -47,7 +47,7 @@ List<Widget> _dateerrorBody(PageControls ui) => [
 ];
 
 List<Widget> _reviewHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Review and book', size: 26, weight: FontWeight.bold),
   _label(ui.campsite.name),
 ];
@@ -58,8 +58,16 @@ List<Widget> _reviewBody(PageControls ui) => [
     _label(ui.draftDates),
   ], color: softGreen),
   _panel([
-    _label('Booking total', weight: FontWeight.w500),
-    _label(ui.bookingTotal),
+    _label('Price details', weight: FontWeight.w500),
+    if (ui.priceLines.isEmpty)
+      _label('Choose dates to see the total')
+    else
+      for (final (item, amount) in ui.priceLines) ...[
+        if (item == 'Total') const Divider(height: 8, color: outline),
+        _priceRow(item, amount, total: item == 'Total'),
+      ],
+    if (!ui.plus)
+      _label('Plus members pay no service fee.', size: 12, color: muted),
   ], color: softGreen),
   _panel([
     _label('Conditions', weight: FontWeight.w500, color: _warning),
@@ -75,7 +83,7 @@ List<Widget> _reviewBody(PageControls ui) => [
   ui.alertSwitch('Condition-change alerts'),
   _button('Request to book', () => ui.act('Request to book')),
   _label(
-    'Booking requests are simulated. No payment is taken.',
+    'No payment is taken today.',
     size: 12,
     color: muted,
   ),
@@ -88,7 +96,7 @@ List<Widget> _reviewBody(PageControls ui) => [
 ];
 
 List<Widget> _notifpromptHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Stay ahead of changes', size: 26, weight: FontWeight.bold),
   _label('Get a push when dates, bookings or conditions change.'),
 ];
@@ -106,9 +114,9 @@ List<Widget> _notifpromptBody(PageControls ui) => [
 ];
 
 List<Widget> _confirmedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Request sent', size: 26, weight: FontWeight.bold),
-  _label('Simulated booking · No charge or reservation'),
+  _label('No charge or reservation yet'),
 ];
 
 List<Widget> _confirmedBody(PageControls ui) => [
@@ -120,3 +128,14 @@ List<Widget> _confirmedBody(PageControls ui) => [
   _button('View trip', () => ui.act('View trip')),
   _button('All trips', () => ui.act('All trips', 'trips')),
 ];
+
+/// One line of the price breakdown: item on the left, amount on the right.
+Widget _priceRow(String item, String amount, {bool total = false}) {
+  final weight = total ? FontWeight.bold : FontWeight.normal;
+  return Row(
+    children: [
+      Expanded(child: _label(item, weight: weight)),
+      _label(amount, weight: weight),
+    ],
+  );
+}

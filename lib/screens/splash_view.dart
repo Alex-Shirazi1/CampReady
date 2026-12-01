@@ -25,9 +25,12 @@ class SplashView extends StatefulWidget {
 
 class _SplashViewState extends State<SplashView>
     with SingleTickerProviderStateMixin {
+  // preserve: play the full splash even when the device has animations
+  // turned off (emulators often do), so the brand animation always shows.
   late final AnimationController controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2600),
+    animationBehavior: AnimationBehavior.preserve,
   );
 
   late final Animation<double> ground = _curve(0.0, 0.30, Curves.easeOut);

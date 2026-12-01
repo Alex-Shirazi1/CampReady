@@ -259,6 +259,9 @@ def main():
             txt = app.visible_text()
             assert "2 nights" in txt, "review should show 2 nights"
             app.tap("Request to book")
+            if app.wait_text("Book with fee", 4):
+                app.shot("fee-popup")
+                app.tap("Book with fee")
             time.sleep(1.5)
             app.shot("booking-confirmed")
         booked = step("Booking: dates → review → request to book", booking)

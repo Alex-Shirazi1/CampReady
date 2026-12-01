@@ -25,7 +25,7 @@ List<Widget> _chooseYourDatesHeader(PageControls ui) => _datesHeader(ui);
 List<Widget> _chooseYourDatesBody(PageControls ui) => _datesBody(ui);
 
 List<Widget> _chooseACheckoutDateHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Choose a checkout date', size: 26, weight: FontWeight.bold),
   _label('An arrival date alone cannot be saved.'),
 ];
@@ -33,7 +33,7 @@ List<Widget> _chooseACheckoutDateHeader(PageControls ui) => [
 List<Widget> _chooseACheckoutDateBody(PageControls ui) => _demoDateStates(ui);
 
 List<Widget> _checkoutMustFollowArrivalHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Checkout must follow arrival', size: 26, weight: FontWeight.bold),
   _label('The reversed range has not changed your trip.'),
 ];
@@ -42,7 +42,7 @@ List<Widget> _checkoutMustFollowArrivalBody(PageControls ui) =>
     _demoDateStates(ui);
 
 List<Widget> _thoseDatesAreUnavailableHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Those dates are unavailable', size: 26, weight: FontWeight.bold),
   _label('That range is fully booked. Choose another range.'),
 ];
@@ -51,7 +51,7 @@ List<Widget> _thoseDatesAreUnavailableBody(PageControls ui) =>
     _demoDateStates(ui);
 
 List<Widget> _requestNotSentHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Request not sent', size: 26, weight: FontWeight.bold),
   _label('Your existing trips and dates are unchanged.'),
 ];
@@ -63,7 +63,7 @@ List<Widget> _requestNotSentBody(PageControls ui) => [
 ];
 
 List<Widget> _bookingResponseHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Booking response', size: 26, weight: FontWeight.bold),
   _label('Prototype controls · Choose a host outcome.'),
 ];
@@ -78,7 +78,7 @@ List<Widget> _bookingResponseBody(PageControls ui) => [
 ];
 
 List<Widget> _yourCampingGroupHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Your camping group', size: 26, weight: FontWeight.bold),
   _label('Your group sees changes when they open or refresh the trip.'),
 ];
@@ -104,7 +104,7 @@ List<Widget> _yourCampingGroupBody(PageControls ui) => [
 ];
 
 List<Widget> _youReInvitedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('You’re invited', size: 26, weight: FontWeight.bold),
   _label(
     '${ui.trip?.record.ownerEmail ?? 'The owner'} shared this trip with you.',
@@ -127,7 +127,7 @@ List<Widget> _youReInvitedBody(PageControls ui) => [
 ];
 
 List<Widget> _youJoinedTheTripHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('You joined the trip', size: 26, weight: FontWeight.bold),
   _label('Owner’s current shared plan.'),
 ];
@@ -150,7 +150,7 @@ List<Widget> _youJoinedTheTripBody(PageControls ui) => [
 ];
 
 List<Widget> _invitationDeclinedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Invitation declined', size: 26, weight: FontWeight.bold),
   _label('The trip was removed from your plans.'),
 ];
@@ -160,7 +160,7 @@ List<Widget> _invitationDeclinedBody(PageControls ui) => [
 ];
 
 List<Widget> _thisInvitationIsUnavailableHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('This invitation is unavailable', size: 26, weight: FontWeight.bold),
   _label('It was revoked, or its trip was removed.'),
 ];
@@ -171,7 +171,7 @@ List<Widget> _thisInvitationIsUnavailableBody(PageControls ui) => [
 ];
 
 List<Widget> _invitationNotSentHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Invitation not sent', size: 26, weight: FontWeight.bold),
   _label('Your trip is safe. Check the connection and retry.'),
 ];
@@ -182,7 +182,7 @@ List<Widget> _invitationNotSentBody(PageControls ui) => [
 ];
 
 List<Widget> _downloadedSummariesHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Downloaded summaries', size: 26, weight: FontWeight.bold),
   _label('Offline copies are snapshots, not live safety advice.'),
 ];
@@ -205,7 +205,7 @@ List<Widget> _downloadedSummariesBody(PageControls ui) => [
 ];
 
 List<Widget> _saveForOfflineUseHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Save for offline use', size: 26, weight: FontWeight.bold),
   _label('${ui.campsite.name} · ${ui.tripDates}'),
 ];
@@ -214,7 +214,7 @@ List<Widget> _saveForOfflineUseBody(PageControls ui) => [
   _panel([
     _label('Included in the summary', weight: FontWeight.w500),
     _label(
-      'Trip dates and a conditions warning. Live weather and alerts still require a connection.',
+      'Campsite photo, GPS coordinates, dates, site rules, who’s coming and a packing checklist. Live weather and alerts still need a connection.',
     ),
   ], color: softGreen),
   _button('Complete download', () => ui.act('Complete download')),
@@ -227,7 +227,7 @@ List<Widget> _saveForOfflineUseBody(PageControls ui) => [
 ];
 
 List<Widget> _downloadFailedHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Download failed', size: 26, weight: FontWeight.bold),
   _label('Your previous offline copy, if any, is unchanged.'),
 ];
@@ -242,7 +242,7 @@ List<Widget> _downloadFailedBody(PageControls ui) => [
 ];
 
 List<Widget> _readyForOfflineUseHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Ready for offline use', size: 26, weight: FontWeight.bold),
   _label('The selected trip’s current dates are saved.'),
 ];
@@ -257,7 +257,7 @@ List<Widget> _readyForOfflineUseBody(PageControls ui) => [
 ];
 
 List<Widget> _noDownloadedTripsHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('No downloaded trips', size: 26, weight: FontWeight.bold),
   _label('Download a trip while connected before heading offline.'),
 ];
@@ -268,7 +268,7 @@ List<Widget> _noDownloadedTripsBody(PageControls ui) => [
 ];
 
 List<Widget> _yourOfflineCopyIsOlderHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Your offline copy is older', size: 26, weight: FontWeight.bold),
   _label('The trip’s dates changed after this download.'),
 ];
@@ -285,7 +285,7 @@ List<Widget> _yourOfflineCopyIsOlderBody(PageControls ui) => [
 ];
 
 List<Widget> _thisTripIsNoLongerAvailableHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('This trip is no longer available', size: 26, weight: FontWeight.bold),
   _label('It may have been removed by its owner.'),
 ];
@@ -296,28 +296,19 @@ List<Widget> _thisTripIsNoLongerAvailableBody(PageControls ui) => [
 ];
 
 List<Widget> _matchingCampsitesHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Matching campsites', size: 26, weight: FontWeight.bold),
   _label('Only sites that fit your filters appear.'),
 ];
 
 List<Widget> _matchingCampsitesBody(PageControls ui) => [
-  for (final site in ui.matches)
-    _panel([
-      _label(site.name, weight: FontWeight.w500),
-      _label(
-        '${site.siteType} · Up to ${site.maxGuests} · \$${site.pricePerNight}/night'
-        '${site.petFriendly ? ' · Pets allowed' : ''}',
-        size: 12,
-        color: muted,
-      ),
-    ], onTap: () => ui.act('Open campsite: ${site.id}')),
+  for (final site in ui.matches) _siteCard(ui, site),
   _button('Adjust filters', () => ui.act('Adjust filters', 'filters')),
   _button('Explore all', () => ui.act('Explore all', 'explore')),
 ];
 
 List<Widget> _noMatchingCampsitesHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('No matching campsites', size: 26, weight: FontWeight.bold),
   _label('Try a higher budget, fewer guests or a different site type.'),
 ];
@@ -329,7 +320,7 @@ List<Widget> _noMatchingCampsitesBody(PageControls ui) => [
 ];
 
 List<Widget> _locationPermissionHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Location permission', size: 26, weight: FontWeight.bold),
   _label('Prototype permission response.'),
 ];
@@ -344,7 +335,7 @@ List<Widget> _locationPermissionBody(PageControls ui) => [
 ];
 
 List<Widget> _connectionScenariosHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Connection scenarios', size: 26, weight: FontWeight.bold),
   _label('Prototype controls for search recovery.'),
 ];
@@ -360,7 +351,7 @@ List<Widget> _connectionScenariosBody(PageControls ui) => [
 ];
 
 List<Widget> _demoPaymentResponseHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Demo payment response', size: 26, weight: FontWeight.bold),
   _label('No real payment is processed.'),
 ];
@@ -372,7 +363,7 @@ List<Widget> _demoPaymentResponseBody(PageControls ui) => [
 ];
 
 List<Widget> _enterADisplayNameHeader(PageControls ui) => [
-  _button('‹ Back', ui.back),
+  _back(ui),
   _label('Enter a display name', size: 26, weight: FontWeight.bold),
   _label('An empty name cannot be saved. Your profile is unchanged.'),
 ];
