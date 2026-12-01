@@ -787,6 +787,7 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       context: context,
       firstDate: today,
       lastDate: today.add(const Duration(days: 365)),
+      currentDate: today,
       initialDateRange: current == null || current.checkIn.isBefore(today)
           ? null
           : DateTimeRange(start: current.checkIn, end: current.checkOut),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:campready/app.dart';
 import 'package:campready/models/stay.dart';
+import 'package:campready/repositories/campsite_repository.dart';
 import 'package:campready/repositories/location_repository.dart';
 import 'package:campready/repositories/photo_repository.dart';
 import 'package:campready/repositories/weather_repository.dart';
@@ -103,6 +104,7 @@ Future<void> pumpApp(
       weatherRepository: weather ?? fakeWeather(),
       photoRepository: photo ?? FakePhoto(),
       clock: () => today,
+      catalog: campsiteCatalog,
     ),
   );
   await tester.pumpAndSettle();

@@ -9,6 +9,7 @@ import 'blocs/notifications/notifications_bloc.dart';
 import 'blocs/profile/profile_cubit.dart';
 import 'blocs/saved/saved_cubit.dart';
 import 'blocs/trips/trips_cubit.dart';
+import 'models/campsite.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/campsite_repository.dart';
 import 'repositories/location_repository.dart';
@@ -30,6 +31,7 @@ class CampReady extends StatefulWidget {
     this.weatherRepository,
     this.photoRepository,
     this.clock,
+    this.catalog,
   });
 
   final String initialRoute;
@@ -38,6 +40,9 @@ class CampReady extends StatefulWidget {
   final WeatherRepository? weatherRepository;
   final PhotoRepository? photoRepository;
   final DateTime Function()? clock;
+
+  /// Campsites to show. Defaults to [allCampsites]; tests pass [campsiteCatalog].
+  final List<Campsite>? catalog;
 
   @override
   State<CampReady> createState() => _CampReadyState();
@@ -52,7 +57,10 @@ class _CampReadyState extends State<CampReady> {
     services.firestore,
     services.messaging,
   );
-  late final campsiteRepository = CampsiteRepository(services.firestore);
+  late final campsiteRepository = CampsiteRepository(
+    services.firestore,
+    catalog: widget.catalog ?? allCampsites,
+  );
   late final tripRepository = TripRepository(
     services.firestore,
     services.messaging,

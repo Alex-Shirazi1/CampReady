@@ -3,6 +3,7 @@ import 'package:campready/repositories/location_repository.dart';
 import 'package:campready/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:campready/app.dart';
+import 'package:campready/repositories/campsite_repository.dart';
 import 'package:campready/screens/splash_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -24,7 +25,11 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        CampReady(services: CampReadyServices.local(), clock: () => today),
+        CampReady(
+          services: CampReadyServices.local(),
+          clock: () => today,
+          catalog: campsiteCatalog,
+        ),
       );
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.byType(SplashView), findsOneWidget);

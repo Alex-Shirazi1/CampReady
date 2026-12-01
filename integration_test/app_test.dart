@@ -2,6 +2,7 @@
 //   flutter test integration_test/app_test.dart -d <device>
 import 'package:campready/app.dart';
 import 'package:campready/models/stay.dart';
+import 'package:campready/repositories/campsite_repository.dart';
 import 'package:campready/services/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +43,9 @@ void main() {
     tester,
   ) async {
     final services = CampReadyServices.local();
-    await tester.pumpWidget(CampReady(services: services));
+    await tester.pumpWidget(
+      CampReady(services: services, catalog: campsiteCatalog),
+    );
     await tester.pumpAndSettle(const Duration(seconds: 1));
     expect(find.text('Your next weekend,\nwell prepared.'), findsOneWidget);
 
