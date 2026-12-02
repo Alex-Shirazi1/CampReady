@@ -36,20 +36,6 @@ Widget _siteCard(PageControls ui, Campsite site) =>
       _label(site.price, weight: FontWeight.w500),
     ], () => ui.act('Open campsite: ${site.id}'));
 
-/// A campsite row with its photo, for the list under the map.
-Widget _siteRow(PageControls ui, Campsite site) => _photoRow(
-  site.image,
-  site.name,
-  [
-    [
-      ?ui.distanceLabel(site),
-      site.area.split(',').first,
-      '\$${site.pricePerNight}/night',
-    ].join(' · '),
-  ],
-  () => ui.act('Open campsite: ${site.id}'),
-);
-
 List<Widget> _discovery(PageControls ui, {required bool guest}) {
   final query = ui.destination;
   return [
@@ -164,7 +150,7 @@ List<Widget> _mapBody(PageControls ui) => [
     size: 12,
     color: muted,
   ),
-  for (final site in ui.results) _siteRow(ui, site),
+  for (final site in ui.results) _siteCard(ui, site),
   _button('Show list', () => ui.act('Show list', 'explore')),
 ];
 

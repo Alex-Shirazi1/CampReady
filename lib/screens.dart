@@ -186,57 +186,12 @@ Widget _photo(String path, double height, String label) => ClipRRect(
   ),
 );
 
-/// A list row with a small photo on the left (campsites under the map,
-/// trips on the Trips tab).
-Widget _photoRow(
-  String? image,
-  String title,
-  List<String> details,
-  VoidCallback onTap,
-) => InkWell(
-  onTap: onTap,
-  borderRadius: BorderRadius.circular(16),
-  child: Container(
-    padding: const EdgeInsets.all(10),
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(16),
-      border: Border.all(color: outline),
-    ),
-    child: Row(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: image == null
-              ? Container(
-                  width: 64,
-                  height: 64,
-                  color: softGreen,
-                  child: const Icon(Icons.park_outlined, color: forest),
-                )
-              : Image.asset(
-                  image,
-                  width: 64,
-                  height: 64,
-                  fit: BoxFit.cover,
-                  semanticLabel: title,
-                ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _lines([
-            _label(title, weight: FontWeight.w500),
-            for (final line in details) _label(line, size: 12, color: muted),
-          ]),
-        ),
-        const Icon(Icons.chevron_right, color: muted),
-      ],
-    ),
-  ),
-);
+/// The campsite card used everywhere (Explore, filters, Saved, the map
+/// and Trips), so every list looks the same.
+Widget campsiteCard(PageControls ui, Campsite site) => _siteCard(ui, site);
 
 Widget _campsiteCard(
-  String path,
+  String? path,
   String name,
   List<Widget> description,
   VoidCallback onTap,
@@ -253,7 +208,15 @@ Widget _campsiteCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _photo(path, 142, name),
+        if (path == null)
+          Container(
+            height: 142,
+            color: softGreen,
+            alignment: Alignment.center,
+            child: const Icon(Icons.park_outlined, color: forest, size: 40),
+          )
+        else
+          _photo(path, 142, name),
         Padding(padding: const EdgeInsets.all(16), child: _lines(description)),
       ],
     ),

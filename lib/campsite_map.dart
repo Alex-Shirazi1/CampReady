@@ -11,21 +11,25 @@ class CampsiteMap extends StatefulWidget {
   const CampsiteMap({
     super.key,
     required this.sites,
-    required this.onOpen,
+    required this.preview,
     this.onLocate,
+    this.onShown,
     this.here,
-    this.distanceLabel,
   });
 
   final List<Campsite> sites;
-  final ValueChanged<Campsite> onOpen;
+
+  /// The card shown under the map for the selected pin.
+  final Widget Function(Campsite site) preview;
 
   /// Asks for the member's location (shows the button when set).
   final VoidCallback? onLocate;
 
+  /// Called once when the map opens without a location, to find the member.
+  final VoidCallback? onShown;
+
   /// The member's position as (latitude, longitude), once known.
   final (double, double)? here;
-  final String? Function(Campsite site)? distanceLabel;
 
   /// Map tiles come from the internet. Widget tests turn them off.
   static bool loadTiles = true;
@@ -53,6 +57,11 @@ class _CampsiteMapState extends State<CampsiteMap>
   void initState() {
     super.initState();
     if (widget.sites.isNotEmpty) _selected = widget.sites.first;
+    if (widget.here == null && widget.onShown != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onShown!();
+      });
+    }
     _move.addListener(() {
       final center = _center;
       final zoom = _zoom;
@@ -71,9 +80,10 @@ class _CampsiteMapState extends State<CampsiteMap>
     }
     final here = widget.here;
     if (oldWidget.here == null && here != null) {
-      // Location just arrived: show where the member is.
+      // Location just arrived: show where the member is, with the
+      // campsites around them.
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _flyTo(LatLng(here.$1, here.$2), 10);
+        if (mounted) _flyTo(LatLng(here.$1, here.$2), 9);
       });
     }
   }
@@ -201,17 +211,6 @@ class _CampsiteMapState extends State<CampsiteMap>
                           silenceExceptions: true,
                         ),
                       ),
-                    if (here != null)
-                      MarkerLayer(
-                        markers: [
-                          Marker(
-                            point: LatLng(here.$1, here.$2),
-                            width: 22,
-                            height: 22,
-                            child: const _HereDot(),
-                          ),
-                        ],
-                      ),
                     MarkerLayer(
                       markers: [
                         for (final site in widget.sites)
@@ -219,6 +218,18 @@ class _CampsiteMapState extends State<CampsiteMap>
                         if (selected != null) _pin(selected, true),
                       ],
                     ),
+                    // Above the pins so it is never hidden.
+                    if (here != null)
+                      MarkerLayer(
+                        markers: [
+                          Marker(
+                            point: LatLng(here.$1, here.$2),
+                            width: 26,
+                            height: 26,
+                            child: const _HereDot(),
+                          ),
+                        ],
+                      ),
                     SimpleAttributionLayer.singleLink(
                       text: '© OpenStreetMap contributors',
                     ),
@@ -242,7 +253,7 @@ class _CampsiteMapState extends State<CampsiteMap>
                           'Show my location',
                           () => here == null
                               ? widget.onLocate!()
-                              : _flyTo(LatLng(here.$1, here.$2), 10),
+                              : _flyTo(LatLng(here.$1, here.$2), 11),
                         ),
                     ],
                   ),
@@ -253,11 +264,7 @@ class _CampsiteMapState extends State<CampsiteMap>
         ),
         if (selected != null) ...[
           const SizedBox(height: 12),
-          _SelectedSite(
-            site: selected,
-            distance: widget.distanceLabel?.call(selected),
-            onOpen: () => widget.onOpen(selected),
-          ),
+          widget.preview(selected),
         ],
       ],
     );
@@ -289,77 +296,4 @@ class _HereDot extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// The preview card under the map for the selected pin.
-class _SelectedSite extends StatelessWidget {
-  const _SelectedSite({
-    required this.site,
-    required this.onOpen,
-    this.distance,
-  });
-
-  final Campsite site;
-  final String? distance;
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onOpen,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: outline),
-        ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.asset(
-                site.image,
-                width: 72,
-                height: 72,
-                fit: BoxFit.cover,
-                semanticLabel: site.name,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    site.name,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: ink,
-                    ),
-                  ),
-                  Text(
-                    [?distance, site.area.split(',').first].join(' · '),
-                    style: const TextStyle(fontSize: 12, color: muted),
-                  ),
-                  Text(
-                    site.price,
-                    style: const TextStyle(fontWeight: FontWeight.w500),
-                  ),
-                ],
-              ),
-            ),
-            FilledButton(
-              // The app theme makes buttons full width; keep this one small.
-              style: FilledButton.styleFrom(minimumSize: const Size(64, 40)),
-              onPressed: onOpen,
-              child: const Text('View'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }

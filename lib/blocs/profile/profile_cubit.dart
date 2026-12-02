@@ -65,6 +65,8 @@ class ProfileCubit extends Cubit<ProfileState> {
         await notificationRepository.disablePush();
       }
       return null;
+    } on PushUnavailableOnIPhone {
+      return 'Preferences saved. On iPhone, trip updates show in your Alerts tab.';
     } on StateError catch (e) {
       return 'Preferences saved. Push was not turned on: ${e.message}';
     } catch (_) {

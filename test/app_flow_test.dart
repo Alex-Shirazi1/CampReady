@@ -434,6 +434,19 @@ void main() {
     });
   });
 
+  group('Map', () {
+    testWidgets('the map shows where you are', (tester) async {
+      final (services, _) = await signedIn();
+      await pumpApp(tester, services, route: '/map');
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == 'You are here',
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
   group('Back', () {
     testWidgets('Back walks up to the parent screens of a trip', (
       tester,

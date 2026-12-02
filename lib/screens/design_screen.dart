@@ -1274,9 +1274,9 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
   Widget areaMap() => CampsiteMap(
     sites: results.isEmpty ? _sites.all : results,
     here: _explore.here,
-    distanceLabel: distanceLabel,
-    onOpen: (site) => _goSite(site.id),
+    preview: (site) => campsiteCard(this, site),
     onLocate: () => act('Locate on map'),
+    onShown: () => unawaited(_explore.locateForMap()),
   );
 
   @override

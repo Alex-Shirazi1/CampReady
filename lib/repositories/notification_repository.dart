@@ -1,6 +1,11 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 
 import '../services/services.dart';
+
+/// iPhone push needs an Apple push key that this course build doesn't
+/// have, so on iPhone trip updates show in the Alerts tab instead.
+class PushUnavailableOnIPhone implements Exception {}
 
 class NotificationRepository {
   NotificationRepository(this._messaging, this._firestore);
@@ -41,6 +46,9 @@ class NotificationRepository {
     final granted = await _messaging.requestPermission();
     if (!granted) throw StateError(_messaging.status);
     final token = await _messaging.getToken(uid);
+    if (token == null && !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      throw PushUnavailableOnIPhone();
+    }
     if (token == null) {
       throw StateError(
         'Push registration failed. Check your connection and retry.',

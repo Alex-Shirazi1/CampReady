@@ -44,22 +44,41 @@ class ExploreCubit extends Cubit<ExploreState> {
       return result.status;
     }
     here = (result.latitude!, result.longitude!);
-    final distances = {
-      for (final site in campsiteRepository.all)
-        site.id: locationRepository.milesBetween(
-          result.latitude!,
-          result.longitude!,
-          site.latitude,
-          site.longitude,
-        ),
-    };
     _emitWith(
       query: '',
       location: LocationStatus.granted,
-      distances: distances,
+      distances: _distancesFrom(result),
     );
     return LocationStatus.granted;
   }
+
+  /// For the map: finds the member (asking for permission if needed) and
+  /// shows them, without changing the search they are looking at.
+  Future<void> locateForMap() async {
+    if (here != null) return;
+    try {
+      final result = await locationRepository.currentPosition();
+      if (result.status != LocationStatus.granted) return;
+      here = (result.latitude!, result.longitude!);
+      _emitWith(
+        query: state.query,
+        location: LocationStatus.granted,
+        distances: _distancesFrom(result),
+      );
+    } catch (_) {
+      // No position: the map still works without the blue dot.
+    }
+  }
+
+  Map<String, double> _distancesFrom(LocationResult result) => {
+    for (final site in campsiteRepository.all)
+      site.id: locationRepository.milesBetween(
+        result.latitude!,
+        result.longitude!,
+        site.latitude,
+        site.longitude,
+      ),
+  };
 
   void _emitWith({
     required String query,

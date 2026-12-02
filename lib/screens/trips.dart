@@ -10,19 +10,7 @@ List<Widget> _tripsHeader(PageControls ui) => ui.trips.isEmpty
 List<Widget> _tripsBody(PageControls ui) => ui.trips.isEmpty
     ? _tripsemptyBody(ui)
     : [
-        for (final trip in ui.trips)
-          _photoRow(
-            (ui.siteFor(trip.record.siteId) ?? ui.siteFor(trip.record.site))
-                ?.image,
-            trip.record.site,
-            [
-              trip.record.dates,
-              trip.isOwner
-                  ? trip.record.status
-                  : 'Shared by ${trip.record.ownerEmail}',
-            ],
-            () => ui.act('Open trip: ${trip.id}'),
-          ),
+        for (final trip in ui.trips) _tripCard(ui, trip),
         _button(
           'Plan another trip',
           () => ui.act('Plan another trip', 'explore'),
@@ -30,6 +18,26 @@ List<Widget> _tripsBody(PageControls ui) => ui.trips.isEmpty
         _button('Downloaded summaries', () => ui.act('Downloaded summaries')),
         _button('Back to Explore', () => ui.act('Back to Explore', 'explore')),
       ];
+
+/// A trip on the Trips tab, in the same card style as campsites.
+Widget _tripCard(PageControls ui, TripView trip) {
+  final site = ui.siteFor(trip.record.siteId) ?? ui.siteFor(trip.record.site);
+  return _campsiteCard(site?.image, trip.record.site, [
+    if (site != null)
+      _label(
+        site.area.split(',').first.toUpperCase(),
+        size: 12,
+        color: muted,
+      ),
+    _label(trip.record.site, size: 20, weight: FontWeight.bold),
+    _label(trip.record.dates, weight: FontWeight.w500),
+    _label(
+      trip.isOwner ? trip.record.status : 'Shared by ${trip.record.ownerEmail}',
+      size: 12,
+      color: muted,
+    ),
+  ], () => ui.act('Open trip: ${trip.id}'));
+}
 
 List<Widget> _tripHeader(PageControls ui) => [
   _back(ui),
