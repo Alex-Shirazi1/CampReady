@@ -326,6 +326,9 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
   String? distanceLabel(Campsite site) => _explore.state.distanceLabel(site.id);
 
   @override
+  Campsite? siteFor(String idOrName) => _sites.byId(idOrName);
+
+  @override
   bool get nearMe => _explore.state.nearMe;
 
   @override
@@ -1768,7 +1771,16 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) back();
       },
-      child: scaffold,
+      // A quick swipe to the right anywhere on the page also goes Back
+      // (the iPhone edge swipe still works as usual).
+      child: _tabRoots.contains(route)
+          ? scaffold
+          : GestureDetector(
+              onHorizontalDragEnd: (details) {
+                if (!busy && (details.primaryVelocity ?? 0) > 400) back();
+              },
+              child: scaffold,
+            ),
     );
     if (!authRoute) return page;
     return BlocListener<AuthBloc, AuthState>(

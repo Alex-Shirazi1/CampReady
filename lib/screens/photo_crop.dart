@@ -4,9 +4,22 @@ import 'package:flutter/material.dart';
 
 import '../repositories/profile_repository.dart';
 
-/// Full-screen step after taking or choosing a profile photo. The member
-/// drags and pinches the photo inside a circle; the rest is dimmed.
-/// Returns the [PhotoCrop], or null if they cancel.
+/// The size of a photo scaled to cover a [side] x [side] square without
+/// changing its shape: the short edge fits, the long edge runs past it.
+Size _coverSize(double side, double aspect) =>
+    Size(side * math.max(1.0, aspect), side * math.max(1.0, 1 / aspect));
+
+/// Where the photo's top-left corner goes for [crop] in a square of [side].
+/// No offset means centered, so a photo saved without a crop looks right.
+Offset _origin(PhotoCrop crop, double side, Size photo) => Offset(
+  (side - crop.zoom * photo.width) / 2 + crop.x * side,
+  (side - crop.zoom * photo.height) / 2 + crop.y * side,
+);
+
+/// Full-screen step after taking or choosing a profile photo. The whole
+/// photo shows; the member drags and pinches it so the part they want sits
+/// in the circle, and the rest is dimmed. Returns the [PhotoCrop], or null
+/// if they cancel.
 class PhotoCropPage extends StatefulWidget {
   const PhotoCropPage({super.key, required this.image});
 
@@ -18,7 +31,9 @@ class PhotoCropPage extends StatefulWidget {
 
 class _PhotoCropPageState extends State<PhotoCropPage> {
   final _view = TransformationController();
-  double _circle = 1;
+  double _side = 1;
+  Size _photo = const Size(1, 1);
+  (double, Size)? _centeredFor;
 
   @override
   void dispose() {
@@ -26,12 +41,28 @@ class _PhotoCropPageState extends State<PhotoCropPage> {
     super.dispose();
   }
 
+  /// Starts with the photo centered on the circle (once per size).
+  void _center(double side, Size photo) {
+    if (_centeredFor == (side, photo)) return;
+    _centeredFor = (side, photo);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final at = _origin(PhotoCrop.none, side, photo);
+      _view.value = Matrix4.translationValues(at.dx, at.dy, 0);
+    });
+  }
+
   void _use() {
     // No rotation, so the matrix is [zoom, 0, 0, x; 0, zoom, 0, y; ...].
     final m = _view.value.storage;
+    final zoom = m[0];
     Navigator.pop(
       context,
-      PhotoCrop(zoom: m[0], x: m[12] / _circle, y: m[13] / _circle),
+      PhotoCrop(
+        zoom: zoom,
+        x: (m[12] - (_side - zoom * _photo.width) / 2) / _side,
+        y: (m[13] - (_side - zoom * _photo.height) / 2) / _side,
+      ),
     );
   }
 
@@ -50,36 +81,46 @@ class _PhotoCropPageState extends State<PhotoCropPage> {
             Expanded(
               child: LayoutBuilder(
                 builder: (context, box) {
-                  _circle = math.max(
+                  final side = math.max(
                     1.0,
                     math.min(box.maxWidth, box.maxHeight) - 48,
                   );
-                  return Stack(
-                    children: [
-                      Center(
-                        child: SizedBox.square(
-                          dimension: _circle,
-                          child: InteractiveViewer(
-                            transformationController: _view,
-                            minScale: 1,
-                            maxScale: 4,
-                            clipBehavior: Clip.none,
-                            child: Image(
-                              image: widget.image,
-                              width: _circle,
-                              height: _circle,
-                              fit: BoxFit.cover,
-                              gaplessPlayback: true,
+                  return _WithAspect(
+                    image: widget.image,
+                    builder: (context, aspect) {
+                      final photo = _coverSize(side, aspect);
+                      _side = side;
+                      _photo = photo;
+                      _center(side, photo);
+                      return Stack(
+                        children: [
+                          Center(
+                            child: SizedBox.square(
+                              dimension: side,
+                              child: InteractiveViewer(
+                                transformationController: _view,
+                                constrained: false,
+                                minScale: 1,
+                                maxScale: 5,
+                                clipBehavior: Clip.none,
+                                child: Image(
+                                  image: widget.image,
+                                  width: photo.width,
+                                  height: photo.height,
+                                  fit: BoxFit.fill,
+                                  gaplessPlayback: true,
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: CustomPaint(painter: _CircleMask(_circle)),
-                        ),
-                      ),
-                    ],
+                          Positioned.fill(
+                            child: IgnorePointer(
+                              child: CustomPaint(painter: _CircleMask(side)),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   );
                 },
               ),
@@ -167,22 +208,92 @@ class CroppedPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final placement = Matrix4.translationValues(crop.x * size, crop.y * size, 0)
-      ..multiply(Matrix4.diagonal3Values(crop.zoom, crop.zoom, 1));
-    return ClipOval(
-      child: SizedBox.square(
-        dimension: size,
-        child: Transform(
-          transform: placement,
-          child: Image(
-            image: image,
-            width: size,
-            height: size,
-            fit: BoxFit.cover,
-            gaplessPlayback: true,
+    return _WithAspect(
+      image: image,
+      builder: (context, aspect) {
+        final photo = _coverSize(size, aspect);
+        final at = _origin(crop, size, photo);
+        return ClipOval(
+          child: SizedBox.square(
+            dimension: size,
+            child: OverflowBox(
+              alignment: Alignment.topLeft,
+              minWidth: photo.width,
+              maxWidth: photo.width,
+              minHeight: photo.height,
+              maxHeight: photo.height,
+              child: Transform(
+                transform: Matrix4.translationValues(at.dx, at.dy, 0)
+                  ..multiply(Matrix4.diagonal3Values(crop.zoom, crop.zoom, 1)),
+                child: Image(
+                  image: image,
+                  width: photo.width,
+                  height: photo.height,
+                  fit: BoxFit.fill,
+                  gaplessPlayback: true,
+                ),
+              ),
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
+}
+
+/// Builds with the photo's width / height once it is decoded (1 until then).
+class _WithAspect extends StatefulWidget {
+  const _WithAspect({required this.image, required this.builder});
+
+  final ImageProvider image;
+  final Widget Function(BuildContext context, double aspect) builder;
+
+  @override
+  State<_WithAspect> createState() => _WithAspectState();
+}
+
+class _WithAspectState extends State<_WithAspect> {
+  double _aspect = 1;
+  ImageStream? _stream;
+  late final _listener = ImageStreamListener(_loaded);
+
+  void _loaded(ImageInfo info, bool synchronousCall) {
+    final aspect = info.image.width / info.image.height;
+    info.dispose();
+    if (!mounted || aspect == _aspect) return;
+    if (synchronousCall) {
+      _aspect = aspect;
+    } else {
+      setState(() => _aspect = aspect);
+    }
+  }
+
+  void _resolve() {
+    final stream = widget.image.resolve(
+      createLocalImageConfiguration(context),
+    );
+    _stream?.removeListener(_listener);
+    _stream = stream..addListener(_listener);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(_WithAspect oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.image != widget.image) _resolve();
+  }
+
+  @override
+  void dispose() {
+    _stream?.removeListener(_listener);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _aspect);
 }

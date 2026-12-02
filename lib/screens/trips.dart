@@ -11,17 +11,18 @@ List<Widget> _tripsBody(PageControls ui) => ui.trips.isEmpty
     ? _tripsemptyBody(ui)
     : [
         for (final trip in ui.trips)
-          _panel([
-            _label('${trip.record.site}  ›', weight: FontWeight.w500),
-            _label(trip.record.dates, size: 12, color: muted),
-            _label(
+          _photoRow(
+            (ui.siteFor(trip.record.siteId) ?? ui.siteFor(trip.record.site))
+                ?.image,
+            trip.record.site,
+            [
+              trip.record.dates,
               trip.isOwner
                   ? trip.record.status
                   : 'Shared by ${trip.record.ownerEmail}',
-              size: 12,
-              color: muted,
-            ),
-          ], onTap: () => ui.act('Open trip: ${trip.id}')),
+            ],
+            () => ui.act('Open trip: ${trip.id}'),
+          ),
         _button(
           'Plan another trip',
           () => ui.act('Plan another trip', 'explore'),

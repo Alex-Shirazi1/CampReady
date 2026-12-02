@@ -24,6 +24,9 @@ dependencies:
   http: ^1.6.0
   shimmer: ^4.0.0
   image_picker: ^1.2.4
+  # Map view: OpenStreetMap tiles.
+  flutter_map: ^8.4.0
+  latlong2: ^0.9.1
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:campready/app.dart';
+import 'package:campready/campsite_map.dart';
 import 'package:campready/models/stay.dart';
 import 'package:campready/repositories/campsite_repository.dart';
 import 'package:campready/repositories/location_repository.dart';
@@ -95,6 +96,8 @@ Future<void> pumpApp(
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   GoRouter.optionURLReflectsImperativeAPIs = true;
+  // Tests have no network, so the map draws without tiles.
+  CampsiteMap.loadTiles = false;
   await tester.pumpWidget(
     CampReady(
       key: UniqueKey(),

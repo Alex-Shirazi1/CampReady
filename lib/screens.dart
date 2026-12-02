@@ -55,6 +55,9 @@ abstract class PageControls {
   List<AppNotification> get notifications;
   AppNotification? get selectedNotification;
   String? distanceLabel(Campsite site);
+
+  /// The campsite with this id or name, if it is in the catalog.
+  Campsite? siteFor(String idOrName);
   String get locationMessage;
   String get shareLink;
   bool get showDemo;
@@ -180,6 +183,55 @@ Widget _photo(String path, double height, String label) => ClipRRect(
     width: double.infinity,
     fit: BoxFit.cover,
     semanticLabel: label,
+  ),
+);
+
+/// A list row with a small photo on the left (campsites under the map,
+/// trips on the Trips tab).
+Widget _photoRow(
+  String? image,
+  String title,
+  List<String> details,
+  VoidCallback onTap,
+) => InkWell(
+  onTap: onTap,
+  borderRadius: BorderRadius.circular(16),
+  child: Container(
+    padding: const EdgeInsets.all(10),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: outline),
+    ),
+    child: Row(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: image == null
+              ? Container(
+                  width: 64,
+                  height: 64,
+                  color: softGreen,
+                  child: const Icon(Icons.park_outlined, color: forest),
+                )
+              : Image.asset(
+                  image,
+                  width: 64,
+                  height: 64,
+                  fit: BoxFit.cover,
+                  semanticLabel: title,
+                ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _lines([
+            _label(title, weight: FontWeight.w500),
+            for (final line in details) _label(line, size: 12, color: muted),
+          ]),
+        ),
+        const Icon(Icons.chevron_right, color: muted),
+      ],
+    ),
   ),
 );
 

@@ -239,7 +239,7 @@ void main() {
     ) async {
       final (services, _) = await signedIn();
       await pumpApp(tester, services, route: '/explore');
-      expect(find.text('Sunset Ridge  ›'), findsNothing);
+      expect(find.text('Shared by friend@example.com'), findsNothing);
       // Written by the friend's device; this app has not reloaded yet.
       services.store.putTrip(
         TripRecord(
@@ -259,7 +259,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.text('Sunset Ridge  ›'), findsOneWidget);
+      expect(find.text('Sunset Ridge'), findsOneWidget);
       expect(find.text('Shared by friend@example.com'), findsOneWidget);
     });
   });
