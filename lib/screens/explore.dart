@@ -65,7 +65,7 @@ List<Widget> _discovery(PageControls ui, {required bool guest}) {
           ? 'Search results'
           : ui.nearMe
           ? 'Closest to you'
-          : 'A weekend in the redwoods',
+          : 'Explore',
       size: 20,
       weight: FontWeight.bold,
     ),
