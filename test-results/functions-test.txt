@@ -1,0 +1,12 @@
+PASS both triggers are exported on the right Firestore paths
+PASS invitation goes only to the invited email, on every device, with trip link
+PASS date change goes to all invitees (case-insensitive email) and skips alerts-off user
+PASS notice for a deleted trip sends nothing
+PASS accept tells the owner and saves one matching notice
+PASS re-writing the same status does not push again
+PASS owner with alerts off gets the saved notice but no push
+PASS deleted response (no after) does nothing
+PASS legacy token errors remove that device
+PASS FID-not-registered error (what FCM returns for FID sends) removes that device
+
+10 passed, 0 failed

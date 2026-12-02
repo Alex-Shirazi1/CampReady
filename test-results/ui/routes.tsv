@@ -1,0 +1,101 @@
+name	access	opened	landed on	result
+guide	Demo build	/guide	/	ok
+states	Demo build	/states	/	ok
+splash	Anyone	/splash	/splash	ok
+welcome	Anyone	/welcome	/welcome	ok
+signin	Anyone	/signin	/signin	ok
+signinfilled	Demo build	/signinfilled	/signinfilled	ok
+signinerror	Demo build	/signinerror	/splash	ok
+signup	Anyone	/signup	/signup	ok
+signupfilled	Demo build	/signupfilled	/signupfilled	ok
+signuperror	Demo build	/signuperror	/signuperror	ok
+forgot	Anyone	/forgot	/forgot	ok
+resetsent	Anyone	/resetsent	/	ok
+location	Anyone	/location	/location	ok
+denied	Anyone	/denied	/denied	ok
+authgate	Anyone	/authgate	/authgate	ok
+explore	Signed in	/explore	/explore	ok
+guest	Anyone	/guest	/	ok
+searchguest	Anyone	/searchguest	/	ok
+search	Anyone	/search	/	ok
+filters	Anyone	/filters	/filters	ok
+map	Anyone	/map	/	ok
+detail	Anyone	/campsite/redwood-grove	/	ok
+guestdetail	Signed in	/campsite/redwood-grove	/campsite/redwood-grove	ok
+detailsaved	Signed in	/campsite/redwood-grove/detailsaved	/	ok
+ridge	Signed in	/campsite/redwood-grove	/	ok
+ridgereview	Signed in	/campsite/redwood-grove/review	/	ok
+ridgeconfirmed	Signed in	/campsite/redwood-grove/confirmed	/	ok
+ridgetrip	Signed in	/trips/trip_demo_Redwood_Grove	/trips/trip_demo_Redwood_Grove	ok
+conditions	Anyone	/campsite/redwood-grove/conditions	/campsite/redwood-grove/conditions	ok
+weather	Anyone	/campsite/redwood-grove/weather	/	ok
+fire	Anyone	/campsite/redwood-grove/fire	/	ok
+closures	Anyone	/campsite/redwood-grove/closures	/	ok
+unknown	Anyone	/campsite/redwood-grove/unknown	/	ok
+unknownretry	Anyone	/campsite/redwood-grove/unknownretry	/	ok
+dates	Signed in	/campsite/redwood-grove/dates	/campsite/redwood-grove/dates	ok
+dateerror	Demo build	/campsite/redwood-grove/dateerror	/campsite/redwood-grove/dateerror	ok
+review	Signed in	/campsite/redwood-grove/review	/splash?from=/campsite/redwood-grove/review	ok
+notifprompt	Signed in	/campsite/redwood-grove/notifprompt	/splash?from=/campsite/redwood-grove/notifprompt	ok
+confirmed	Signed in	/campsite/redwood-grove/confirmed	/campsite/redwood-grove/confirmed	ok
+trips	Signed in	/trips	/splash?from=/trips	ok
+trip	Signed in	/trips/trip_demo_Redwood_Grove	/	ok
+tripconditions	Signed in	/trips/trip_demo_Redwood_Grove/tripconditions	/splash?from=/trips/trip_demo_Redwood_Grove/tripconditions	ok
+tripupdated	Signed in	/trips/trip_demo_Redwood_Grove/tripupdated	/trips/trip_demo_Redwood_Grove/tripupdated	ok
+updatedplan	Demo build	/trips/trip_demo_Redwood_Grove/updatedplan	/splash	ok
+share	Signed in	/trips/trip_demo_Redwood_Grove/share	/	ok
+shared	Signed in	/trips/trip_demo_Redwood_Grove/shared	/	ok
+linkcopied	Signed in	/trips/trip_demo_Redwood_Grove/linkcopied	/	ok
+remove	Signed in	/trips/trip_demo_Redwood_Grove/remove	/	ok
+tripsempty	Signed in	/tripsempty	/tripsempty	ok
+saved	Signed in	/saved	/saved	ok
+savedempty	Signed in	/savedempty	/splash?from=/savedempty	ok
+alerts	Signed in	/alerts	/splash?from=/alerts	ok
+alertdetail	Signed in	/alertdetail	/	ok
+preferences	Signed in	/preferences	/	ok
+preferencessaved	Signed in	/preferencessaved	/preferencessaved	ok
+alertsempty	Signed in	/alertsempty	/	ok
+profile	Signed in	/profile	/	ok
+editprofile	Signed in	/editprofile	/editprofile	ok
+profilesaved	Signed in	/profilesaved	/	ok
+profileupdated	Signed in	/profileupdated	/	ok
+signout	Signed in	/signout	/splash?from=/signout	ok
+premium	Signed in	/premium	/premium	ok
+upgrade	Signed in	/upgrade	/upgrade	ok
+upgradeerror	Demo build	/upgradeerror	/	ok
+upgraded	Signed in	/upgraded	/	ok
+subscription	Signed in	/subscription	/subscription	ok
+profileplus	Signed in	/profileplus	/	ok
+cancelplus	Signed in	/cancelplus	/	ok
+pluscancelled	Signed in	/pluscancelled	/pluscancelled	ok
+about	Anyone	/about	/about	ok
+offline	Anyone	/offline	/offline	ok
+downloaded	Signed in	/trips/trip_demo_Redwood_Grove/downloaded	/trips/trip_demo_Redwood_Grove/downloaded	ok
+loading	Anyone	/loading	/loading	ok
+serviceerror	Demo build	/serviceerror	/	ok
+choose-your-dates	Demo build	/campsite/redwood-grove/choose-your-dates	/	ok
+choose-a-checkout-date	Demo build	/campsite/redwood-grove/choose-a-checkout-date	/splash	ok
+checkout-must-follow-arrival	Demo build	/campsite/redwood-grove/checkout-must-follow-arrival	/	ok
+those-dates-are-unavailable	Demo build	/campsite/redwood-grove/those-dates-are-unavailable	/splash	ok
+request-not-sent	Signed in	/campsite/redwood-grove/request-not-sent	/	ok
+booking-response	Demo build	/trips/trip_demo_Redwood_Grove/booking-response	/splash	ok
+your-camping-group	Signed in	/trips/trip_demo_Redwood_Grove/your-camping-group	/	ok
+you-re-invited	Signed in	/trips/trip_demo_Redwood_Grove/you-re-invited	/trips/trip_demo_Redwood_Grove/you-re-invited	ok
+you-joined-the-trip	Signed in	/trips/trip_demo_Redwood_Grove/you-joined-the-trip	/	ok
+invitation-declined	Anyone	/invitation-declined	/	ok
+this-invitation-is-unavailable	Anyone	/this-invitation-is-unavailable	/this-invitation-is-unavailable	ok
+invitation-not-sent	Signed in	/trips/trip_demo_Redwood_Grove/invitation-not-sent	/	ok
+downloaded-summaries	Signed in	/downloaded-summaries	/splash?from=/downloaded-summaries	ok
+save-for-offline-use	Signed in	/trips/trip_demo_Redwood_Grove/save-for-offline-use	/splash?from=/trips/trip_demo_Redwood_Grove/save-for-offline-use	ok
+download-failed	Demo build	/trips/trip_demo_Redwood_Grove/download-failed	/trips/trip_demo_Redwood_Grove/download-failed	ok
+ready-for-offline-use	Signed in	/trips/trip_demo_Redwood_Grove/ready-for-offline-use	/	ok
+no-downloaded-trips	Signed in	/no-downloaded-trips	/splash?from=/no-downloaded-trips	ok
+your-offline-copy-is-older	Signed in	/trips/trip_demo_Redwood_Grove/your-offline-copy-is-older	/splash?from=/trips/trip_demo_Redwood_Grove/your-offline-copy-is-older	ok
+this-trip-is-no-longer-available	Anyone	/this-trip-is-no-longer-available	/	ok
+matching-campsites	Anyone	/matching-campsites	/matching-campsites	ok
+no-matching-campsites	Anyone	/no-matching-campsites	/no-matching-campsites	ok
+location-permission	Demo build	/location-permission	/	ok
+connection-scenarios	Demo build	/connection-scenarios	/connection-scenarios	ok
+demo-payment-response	Demo build	/demo-payment-response	/demo-payment-response	ok
+enter-a-display-name	Demo build	/enter-a-display-name	/enter-a-display-name	ok
+splash-ready	Demo build	/splash-ready	/splash	ok
