@@ -11,7 +11,7 @@ class CampsiteMap extends StatefulWidget {
   const CampsiteMap({
     super.key,
     required this.sites,
-    required this.preview,
+    required this.card,
     this.onLocate,
     this.onShown,
     this.here,
@@ -19,8 +19,9 @@ class CampsiteMap extends StatefulWidget {
 
   final List<Campsite> sites;
 
-  /// The card shown under the map for the selected pin.
-  final Widget Function(Campsite site) preview;
+  /// A campsite card. The selected pin's card comes first under the map,
+  /// then every other campsite (so none shows twice).
+  final Widget Function(Campsite site) card;
 
   /// Asks for the member's location (shows the button when set).
   final VoidCallback? onLocate;
@@ -263,9 +264,14 @@ class _CampsiteMapState extends State<CampsiteMap>
           ),
         ),
         if (selected != null) ...[
-          const SizedBox(height: 12),
-          widget.preview(selected),
+          const SizedBox(height: 14),
+          widget.card(selected),
         ],
+        for (final site in widget.sites)
+          if (site != selected) ...[
+            const SizedBox(height: 14),
+            widget.card(site),
+          ],
       ],
     );
   }

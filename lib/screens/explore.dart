@@ -144,13 +144,13 @@ List<Widget> _mapHeader(PageControls ui) => [
 ];
 
 List<Widget> _mapBody(PageControls ui) => [
-  ui.areaMap(),
   _label(
     'Tap a pin to preview a campsite. Drag to move, pinch to zoom.',
     size: 12,
     color: muted,
   ),
-  for (final site in ui.results) _siteCard(ui, site),
+  // The map, the selected campsite, then every other campsite once.
+  ui.areaMap(),
   _button('Show list', () => ui.act('Show list', 'explore')),
 ];
 

@@ -446,6 +446,9 @@ void main() {
         ),
         findsOneWidget,
       );
+      // The selected campsite is not listed again under its preview.
+      expect(find.text('Redwood Grove', skipOffstage: false), findsOneWidget);
+      expect(find.text('Sunset Ridge', skipOffstage: false), findsOneWidget);
     });
   });
 
