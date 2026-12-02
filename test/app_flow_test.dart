@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:campready/app.dart';
 import 'package:campready/repositories/campsite_repository.dart';
+import 'package:campready/screens/design_screen.dart';
 import 'package:campready/screens/splash_view.dart';
 import 'package:campready/screens/tab_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -445,6 +446,37 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+  });
+
+  group('Taps', () {
+    testWidgets('a double tap opens a campsite once, and Back goes home', (
+      tester,
+    ) async {
+      // On iPhone the new page slides in from the right, so a quick second
+      // tap still lands on the card underneath.
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        final (services, _) = await signedIn();
+        await pumpApp(tester, services, route: '/explore');
+        final card = find.text('Redwood Grove').first;
+        final spot = tester.getCenter(card);
+        await tester.tapAt(spot);
+        await tester.pump(const Duration(milliseconds: 30));
+        await tester.tapAt(spot);
+        await tester.pumpAndSettle();
+        expect(screenOf(tester), 'detail');
+        // Explore underneath plus one campsite page, not two.
+        expect(
+          find.byType(DesignScreen, skipOffstage: false),
+          findsNWidgets(2),
+        );
+        await tap(tester, 'Back');
+        expect(screenOf(tester), 'explore');
+        expect(find.byType(DesignScreen, skipOffstage: false), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
     });
   });
 

@@ -387,8 +387,24 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
     if (_tabRoots.contains(name)) {
       context.goNamed(name, extra: extra);
     } else {
-      context.pushNamed(name, pathParameters: _params(name), extra: extra);
+      _push(name, _params(name), extra: extra);
     }
+  }
+
+  /// Only the screen on top can open or leave screens. A second tap while
+  /// the next page is still sliding in lands on this (old) screen, so it is
+  /// ignored and nothing opens twice or goes back twice.
+  bool get _onTop => ModalRoute.of(context)?.isCurrent ?? true;
+
+  /// Opens a screen on top, unless it is already the one showing.
+  void _push(String name, Map<String, String> params, {Object? extra}) {
+    if (!_onTop) return;
+    final router = GoRouter.of(context);
+    final location = router.namedLocation(name, pathParameters: params);
+    if (router.routerDelegate.currentConfiguration.uri.path == location) {
+      return;
+    }
+    context.pushNamed(name, pathParameters: params, extra: extra);
   }
 
   void _goRoot(String target) {
@@ -403,11 +419,12 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
 
   void _goSite(String siteId, [String name = 'detail']) {
     if (!mounted) return;
-    context.pushNamed(name, pathParameters: {'siteId': siteId});
+    _push(name, {'siteId': siteId});
   }
 
   @override
   void back() {
+    if (!mounted || !_onTop) return;
     final parents = _parents[route];
     if (parents != null) {
       final below = _screenBelow();
