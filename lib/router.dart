@@ -8,6 +8,7 @@ import 'blocs/trips/trips_cubit.dart';
 import 'repositories/campsite_repository.dart';
 import 'screens.dart';
 import 'screens/design_screen.dart';
+import 'swipe_back.dart';
 
 /// Shows prototype controls (Demo · Guide, simulated failures).
 /// Pass --dart-define=SHOW_DEMO=true to turn them on.
@@ -197,9 +198,21 @@ GoRouter buildRouter({
         child: builder(screen)(context, state),
       );
 
-  GoRoute page(CampPage screen, String path) => tabPages.contains(screen.route)
-      ? GoRoute(path: path, name: screen.route, pageBuilder: instant(screen))
-      : GoRoute(path: path, name: screen.route, builder: builder(screen));
+  // Other pages slide in, and on iPhone can be swiped back from anywhere.
+  GoRouterPageBuilder swipe(CampPage screen) =>
+      (context, state) => SwipeBackPage<void>(
+        key: state.pageKey,
+        name: state.name,
+        child: builder(screen)(context, state),
+      );
+
+  GoRoute page(CampPage screen, String path) => GoRoute(
+    path: path,
+    name: screen.route,
+    pageBuilder: tabPages.contains(screen.route)
+        ? instant(screen)
+        : swipe(screen),
+  );
 
   final pages = {for (final p in campPages) p.route: p};
   CampPage named(String route) => pages[route]!;
@@ -292,7 +305,7 @@ GoRouter buildRouter({
       GoRoute(
         path: '/campsite/:siteId',
         name: 'detail',
-        builder: builder(named('detail')),
+        pageBuilder: swipe(named('detail')),
         routes: [
           for (final route in campsiteRoutes.where((r) => r != 'detail'))
             page(named(route), route),
@@ -306,7 +319,7 @@ GoRouter buildRouter({
           GoRoute(
             path: ':tripId',
             name: 'trip',
-            builder: builder(named('trip')),
+            pageBuilder: swipe(named('trip')),
             routes: [
               for (final route in tripRoutes.where((r) => r != 'trip'))
                 page(named(route), route),

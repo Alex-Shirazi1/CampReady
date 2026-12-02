@@ -1771,9 +1771,9 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) back();
       },
-      // A quick swipe to the right anywhere on the page also goes Back
-      // (the iPhone edge swipe still works as usual).
-      child: _tabRoots.contains(route)
+      // Pages with a screen underneath slide back with the finger (see
+      // swipe_back.dart). Others go Back with a quick swipe to the right.
+      child: _tabRoots.contains(route) || context.canPop()
           ? scaffold
           : GestureDetector(
               onHorizontalDragEnd: (details) {

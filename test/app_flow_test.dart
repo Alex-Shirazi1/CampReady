@@ -1,6 +1,7 @@
 import 'package:campready/models/stay.dart';
 import 'package:campready/repositories/location_repository.dart';
 import 'package:campready/services/services.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:campready/app.dart';
 import 'package:campready/repositories/campsite_repository.dart';
@@ -473,6 +474,33 @@ void main() {
       expect(screenOf(tester), 'trip');
       await tap(tester, 'Back');
       expect(screenOf(tester), 'trips');
+    });
+
+    testWidgets('on iPhone, swiping right from mid-screen goes back', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        final (services, user) = await signedIn();
+        final trip = await services.firestore.createTrip(
+          TripRecord(
+            id: TripRecord.idFor(user.uid, 'Redwood Grove'),
+            ownerUid: user.uid,
+            ownerEmail: user.email,
+            site: 'Redwood Grove',
+            siteId: 'redwood-grove',
+            dates: 'Nov 12–14, 2026',
+            stay: Stay(DateTime(2026, 11, 12), DateTime(2026, 11, 14)),
+          ),
+        );
+        await pumpApp(tester, services, route: '/trips/${trip.id}/share');
+        expect(screenOf(tester), 'share');
+        await tester.dragFrom(const Offset(150, 300), const Offset(260, 0));
+        await tester.pumpAndSettle();
+        expect(screenOf(tester), 'trip');
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
     });
 
     testWidgets('Back opens the parent when it is not underneath', (
