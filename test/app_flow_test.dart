@@ -452,6 +452,60 @@ void main() {
     });
   });
 
+  group('Invites', () {
+    testWidgets('an invite leaves Alerts once it is accepted', (
+      tester,
+    ) async {
+      final services = CampReadyServices.local();
+      final owner = await services.auth.signUp(
+        email: 'owner@example.com',
+        password: 'campready123',
+        displayName: 'Owner',
+      );
+      final trip = await services.firestore.createTrip(
+        TripRecord(
+          id: TripRecord.idFor(owner.uid, 'Redwood Grove'),
+          ownerUid: owner.uid,
+          ownerEmail: owner.email,
+          site: 'Redwood Grove',
+          siteId: 'redwood-grove',
+          dates: 'Nov 12–14, 2026',
+          stay: Stay(DateTime(2026, 11, 12), DateTime(2026, 11, 14)),
+          sharedWithEmails: const ['friend@example.com'],
+        ),
+      );
+      await services.auth.signOut();
+      final friend = await services.auth.signUp(
+        email: 'friend@example.com',
+        password: 'campready123',
+        displayName: 'Friend',
+      );
+      await services.messaging.notifyTripShared(
+        ownerUid: owner.uid,
+        ownerEmail: owner.email,
+        inviteeEmail: friend.email,
+        tripId: trip.id,
+        site: 'Redwood Grove',
+      );
+
+      // Before answering, the invite is in Alerts.
+      await pumpApp(tester, services, route: '/alerts');
+      expect(find.text('You were invited to Redwood Grove'), findsOneWidget);
+
+      // Accept it, then Alerts no longer lists it.
+      await pumpApp(tester, services, route: '/trips/${trip.id}/you-re-invited');
+      await tap(tester, 'Accept invitation');
+      await tester.tap(
+        find.descendant(
+          of: find.byType(CampTabBar),
+          matching: find.text('Alerts'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('You were invited to Redwood Grove'), findsNothing);
+    });
+  });
+
   group('Taps', () {
     testWidgets('a double tap opens a campsite once, and Back goes home', (
       tester,

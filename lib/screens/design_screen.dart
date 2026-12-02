@@ -315,8 +315,25 @@ class _DesignScreenState extends State<DesignScreen> implements PageControls {
   List<TripView> get downloads => _trips.state.downloads.toList();
 
   @override
-  List<AppNotification> get notifications =>
-      context.read<NotificationsBloc>().state.items;
+  List<AppNotification> get notifications {
+    final items = context.read<NotificationsBloc>().state.items;
+    final trips = _trips.state;
+    if (!trips.isLoaded) return items;
+    return [
+      for (final item in items)
+        if (!_answeredInvite(item, trips)) item,
+    ];
+  }
+
+  /// An invitation you already accepted or declined has done its job, so it
+  /// leaves Alerts. Later updates for an accepted trip still show.
+  bool _answeredInvite(AppNotification item, TripsState trips) {
+    final tripId = item.tripId;
+    if (item.recipientEmail == null || tripId == null) return false;
+    final current = trips.byId(tripId);
+    if (current == null) return true; // declined, so the trip is gone
+    return !current.isOwner && current.myResponse != null;
+  }
 
   @override
   AppNotification? get selectedNotification =>
