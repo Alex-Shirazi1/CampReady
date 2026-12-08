@@ -15,7 +15,7 @@ We split the work evenly: the idea, the design, the coding, the debugging, the t
 | Architecture | Repository layout and screen structure the final app builds on; Back goes to the parent screen, pages never open twice | BLoC and Cubits with RepositoryProvider, GoRouter paths, deep links and the auth gate |
 | Sensors and live data | OpenStreetMap map with your live location, circular crop for the camera photo, more campsites, forecast for trip days past the 16-day window | GPS distance sort with permission fallbacks, camera profile photo, Open-Meteo forecast |
 | Testing | CI pipeline that runs all 246 tests on every push, a Playwright web UI test, widget tests for the new features, and device testing on an iPhone, the iOS Simulator and the Android emulator | 238 automated tests, an on-device integration test, the live two-account test, and end-to-end push tests |
-| Deployment | Repository owner, pull request reviews and merges, Blaze plan and Cloud Functions deploy | Firebase Hosting deploys of the web app |
+| Deployment | Repository owner, pull request reviews and merges, Cloud Functions deploy | Firebase Hosting deploys of the web app |
 | Presentation | Slides and speaker notes, App Store and README screenshots; presented half of the Dec 1 talk | Presentation outline and demo flow (`docs/PRESENTATION.md`), store listing and screenshots; presented half of the Dec 1 talk |
 
 ## From git
