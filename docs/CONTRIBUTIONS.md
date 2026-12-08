@@ -10,7 +10,7 @@ We split the work evenly: the idea, the design, the coding, the debugging, the t
 | --- | --- | --- |
 | Idea and design | App idea, one-pager and Figma screens (shared) | App idea, one-pager and Figma screens (shared) |
 | Coded UI | Built all 100 Figma screens in Flutter with named routes and working navigation; final UI pass: consistent photo cards, animated tab bar, iPhone-style swipe back, home heading | Animated splash, app icon, launch screens, clearer errors and copy |
-| Firebase | Firebase Auth, Firestore data model and security rules, first FCM web push and service worker | Android and iOS Firebase config, emulator setup, Cloud Functions for user-specific push |
+| Firebase and push | Firebase Auth, Firestore data model and security rules, first FCM web push and service worker | Android and iOS Firebase config, emulator setup, Cloud Functions for user-specific push |
 | Trips and sharing | Trip history and removal, trip sharing between accounts and the matching Firestore rules; price breakdown with tax and service fee, Plus fee waiver, invite alerts that clear once answered | Real date picker and booking flow, invite accept and decline, owner view of responses, revoke |
 | Architecture | Repository layout and screen structure the final app builds on; Back goes to the parent screen, pages never open twice | BLoC and Cubits with RepositoryProvider, GoRouter paths, deep links and the auth gate |
 | Sensors and live data | OpenStreetMap map with your live location, circular crop for the camera photo, more campsites, forecast for trip days past the 16-day window | GPS distance sort with permission fallbacks, camera profile photo, Open-Meteo forecast |
@@ -20,45 +20,19 @@ We split the work evenly: the idea, the design, the coding, the debugging, the t
 
 ## From git
 
-- **Alexander:** 21 commits (Oct 30–Dec 1). The first 5 added most of the original codebase: about 29,000 lines across the screens, navigation and Firebase integration. The other 16 (Nov 30–Dec 1) added the CI pipeline and the final features and fixes: about 2,900 lines.
-- **Atishay:** 68 commits (Nov 1–12). They reworked that codebase for the final project: about 18,000 lines added and 28,000 removed.
+- **Alexander:** 21 commits (Oct 30–Dec 1), about 33,000 lines added and 1,000 removed: the original screens, navigation and Firebase integration, then the CI pipeline and the final features and fixes.
+- **Atishay:** 68 commits (Nov 1–12), about 18,000 lines added and 29,000 removed: the codebase reworked for the final project.
 
-### Alexander's commits
+### Main commits by area
 
-| Date | Commit |
-| --- | --- |
-| 2026-10-30 | Build CampReady screens and working navigation |
-| 2026-11-01 | Fix trip history and removal state handling |
-| 2026-11-05 | Add Firebase Auth, Firestore, and messaging |
-| 2026-11-08 | Fix Firebase create, sharing, and notifications |
-| 2026-11-08 | Fix push, trip rules, and notifications |
-| 2026-11-30 | Add CI build and tests |
-| 2026-11-30 | Remove stale push devices |
-| 2026-11-30 | Fix test count in docs |
-| 2026-11-30 | Add web UI test |
-| 2026-11-30 | Fix CI emulator test |
-| 2026-12-01 | Add campsites and fix dates |
-| 2026-12-01 | Real photos and pull refresh |
-| 2026-12-01 | Fees map photos and navigation |
-| 2026-12-01 | Real map and photo crop |
-| 2026-12-01 | Same cards and map location |
-| 2026-12-01 | iPhone style swipe back |
-| 2026-12-01 | Never open pages twice |
-| 2026-12-01 | No duplicate map listing |
-| 2026-12-01 | Explore heading on home |
-| 2026-12-01 | Update README screenshots |
-| 2026-12-01 | Fix notification behavior |
+Grouped the same way as the table above.
 
-### Atishay's commits, by area
-
-| Area | Commits |
-| --- | --- |
-| State management | Add bloc packages, Add campsite and stay models, Add repositories, Add cubits and blocs, Move screens to blocs |
-| Routing | Fix web deep links, Send demo links to splash, Open shared trip for invite links, Add route render tests |
-| Sensors | Add photo repository, Add profile photo camera, Add platform permissions, Fix Android location fallback, Recheck location before settings |
-| Messaging backend | Add push cloud functions, Open trip from web push, Skip iOS push without APNs, Send pushes by FID, Register device for push, Enable FID push registration, Match push to its notice, Open tapped push once, Auto-hide push banner |
-| Data and sync | Add weather repository, Rain-aware forecast headline, Refresh lists on tab change, Fix night count, Hide alerts before invite |
-| Platforms | Add Android Firebase config, Add iOS Firebase config, Pin iOS packages, Emulator host for Android tests, Use platform config in emulators |
-| Look and feel | Add CampReady app icon, Match launch screen colors, Clearer sign-in errors, Fix copy and web location retry |
-| Testing | Add bloc tests, Add repository tests, Update tests for blocs, Add route render tests, Add integration test |
-| Deliverables | Add screenshot generator, Refresh screenshots, Add store screenshots, README and docs |
+| Area | Alexander Shirazi | Atishay Jain |
+| --- | --- | --- |
+| Coded UI | Build CampReady screens and working navigation · Real photos and pull refresh · Fees map photos and navigation · Same cards and map location · Explore heading on home | Add CampReady app icon · Match launch screen colors · Clearer sign-in errors · Fix copy and web location retry |
+| Firebase and push | Add Firebase Auth, Firestore, and messaging · Fix Firebase create, sharing, and notifications · Fix push, trip rules, and notifications · Remove stale push devices | Add Android Firebase config · Add iOS Firebase config · Pin iOS packages · Emulator host for Android tests · Use platform config in emulators · Add push cloud functions · Open trip from web push · Skip iOS push without APNs · Send pushes by FID · Register device for push · Enable FID push registration · Match push to its notice · Open tapped push once · Auto-hide push banner |
+| Trips and sharing | Fix trip history and removal state handling · Add campsites and fix dates · Fix notification behavior | Open shared trip for invite links · Refresh lists on tab change · Fix night count · Hide alerts before invite |
+| Architecture | iPhone style swipe back · Never open pages twice | Add bloc packages · Add campsite and stay models · Add repositories · Add cubits and blocs · Move screens to blocs · Fix web deep links · Send demo links to splash |
+| Sensors and live data | Real map and photo crop · No duplicate map listing | Add photo repository · Add profile photo camera · Add platform permissions · Fix Android location fallback · Recheck location before settings · Add weather repository · Rain-aware forecast headline |
+| Testing | Add CI build and tests · Add web UI test · Fix CI emulator test | Add bloc tests · Add repository tests · Update tests for blocs · Add route render tests · Add integration test |
+| Docs and screenshots | Fix test count in docs · Update README screenshots | Add screenshot generator · Refresh screenshots · Add store screenshots · README and docs |
