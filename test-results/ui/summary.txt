@@ -1,0 +1,111 @@
+PASS Cold start: animated splash then Welcome
+PASS Guest: Explore → Redwood Grove
+PASS Sign in: validation, then seeded account
+PASS GPS: Use my location shows distances
+PASS Booking: dates → review → request to book
+PASS Trip: open, share & group, invite by email
+PASS Tabs: Saved, Alerts, Profile, Plus
+PASS GPS denied: falls back to destination search
+PASS Deep link while signed out → auth gate with return path
+PASS All 100 routes load without errors
+
+Console errors:
+
+
+Open-Meteo calls answered with a fixture: 15
+Other external requests blocked: 111
+https://tile.openstreetmap.org/6/10/23.png
+https://tile.openstreetmap.org/6/10/24.png
+https://tile.openstreetmap.org/6/10/25.png
+https://tile.openstreetmap.org/6/10/26.png
+https://tile.openstreetmap.org/6/11/23.png
+https://tile.openstreetmap.org/6/11/24.png
+https://tile.openstreetmap.org/6/11/25.png
+https://tile.openstreetmap.org/6/11/26.png
+https://tile.openstreetmap.org/6/12/23.png
+https://tile.openstreetmap.org/6/12/24.png
+https://tile.openstreetmap.org/6/12/25.png
+https://tile.openstreetmap.org/6/12/26.png
+https://tile.openstreetmap.org/6/8/23.png
+https://tile.openstreetmap.org/6/8/24.png
+https://tile.openstreetmap.org/6/8/25.png
+https://tile.openstreetmap.org/6/8/26.png
+https://tile.openstreetmap.org/6/9/23.png
+https://tile.openstreetmap.org/6/9/24.png
+https://tile.openstreetmap.org/6/9/25.png
+https://tile.openstreetmap.org/6/9/26.png
+https://tile.openstreetmap.org/7/18/47.png
+https://tile.openstreetmap.org/7/18/48.png
+https://tile.openstreetmap.org/7/18/49.png
+https://tile.openstreetmap.org/7/18/50.png
+https://tile.openstreetmap.org/7/18/51.png
+https://tile.openstreetmap.org/7/19/47.png
+https://tile.openstreetmap.org/7/19/48.png
+https://tile.openstreetmap.org/7/19/49.png
+https://tile.openstreetmap.org/7/19/50.png
+https://tile.openstreetmap.org/7/19/51.png
+https://tile.openstreetmap.org/7/20/47.png
+https://tile.openstreetmap.org/7/20/48.png
+https://tile.openstreetmap.org/7/20/49.png
+https://tile.openstreetmap.org/7/20/50.png
+https://tile.openstreetmap.org/7/20/51.png
+https://tile.openstreetmap.org/7/21/47.png
+https://tile.openstreetmap.org/7/21/48.png
+https://tile.openstreetmap.org/7/21/49.png
+https://tile.openstreetmap.org/7/21/50.png
+https://tile.openstreetmap.org/7/21/51.png
+https://tile.openstreetmap.org/7/22/47.png
+https://tile.openstreetmap.org/7/22/48.png
+https://tile.openstreetmap.org/7/22/49.png
+https://tile.openstreetmap.org/7/22/50.png
+https://tile.openstreetmap.org/7/22/51.png
+https://tile.openstreetmap.org/8/40/100.png
+https://tile.openstreetmap.org/8/40/101.png
+https://tile.openstreetmap.org/8/40/97.png
+https://tile.openstreetmap.org/8/40/98.png
+https://tile.openstreetmap.org/8/40/99.png
+https://tile.openstreetmap.org/8/41/100.png
+https://tile.openstreetmap.org/8/41/101.png
+https://tile.openstreetmap.org/8/41/97.png
+https://tile.openstreetmap.org/8/41/98.png
+https://tile.openstreetmap.org/8/41/99.png
+https://tile.openstreetmap.org/8/42/100.png
+https://tile.openstreetmap.org/8/42/101.png
+https://tile.openstreetmap.org/8/42/97.png
+https://tile.openstreetmap.org/8/42/98.png
+https://tile.openstreetmap.org/8/42/99.png
+https://tile.openstreetmap.org/8/43/100.png
+https://tile.openstreetmap.org/8/43/101.png
+https://tile.openstreetmap.org/8/43/97.png
+https://tile.openstreetmap.org/8/43/98.png
+https://tile.openstreetmap.org/8/43/99.png
+https://tile.openstreetmap.org/8/44/100.png
+https://tile.openstreetmap.org/8/44/101.png
+https://tile.openstreetmap.org/8/44/97.png
+https://tile.openstreetmap.org/8/44/98.png
+https://tile.openstreetmap.org/8/44/99.png
+https://tile.openstreetmap.org/9/80/197.png
+https://tile.openstreetmap.org/9/80/198.png
+https://tile.openstreetmap.org/9/80/199.png
+https://tile.openstreetmap.org/9/80/200.png
+https://tile.openstreetmap.org/9/80/201.png
+https://tile.openstreetmap.org/9/81/197.png
+https://tile.openstreetmap.org/9/81/198.png
+https://tile.openstreetmap.org/9/81/199.png
+https://tile.openstreetmap.org/9/81/200.png
+https://tile.openstreetmap.org/9/81/201.png
+https://tile.openstreetmap.org/9/82/197.png
+https://tile.openstreetmap.org/9/82/198.png
+https://tile.openstreetmap.org/9/82/199.png
+https://tile.openstreetmap.org/9/82/200.png
+https://tile.openstreetmap.org/9/82/201.png
+https://tile.openstreetmap.org/9/83/197.png
+https://tile.openstreetmap.org/9/83/198.png
+https://tile.openstreetmap.org/9/83/199.png
+https://tile.openstreetmap.org/9/83/200.png
+https://tile.openstreetmap.org/9/83/201.png
+https://tile.openstreetmap.org/9/84/197.png
+https://tile.openstreetmap.org/9/84/198.png
+https://tile.openstreetmap.org/9/84/199.png
+https://tile.openstreetmap.org/9/84/200.png
+https://tile.openstreetmap.org/9/84/201.png

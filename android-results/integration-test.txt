@@ -1,0 +1,17 @@
+[        ] Resolve mutations for :integration_test:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker Thread 3,5,main]) started.
+[        ] :integration_test:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker Thread 3,5,main]) started.
+[        ] > Task :integration_test:checkKotlinGradlePluginConfigurationErrors SKIPPED
+[        ] Skipping task ':integration_test:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+[        ] Resolve mutations for :jni:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker Thread 2,5,main]) started.
+[        ] :jni:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker Thread 2,5,main]) started.
+[        ] > Task :jni:checkKotlinGradlePluginConfigurationErrors SKIPPED
+[        ] Skipping task ':jni:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+[        ] Resolve mutations for :jni_flutter:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+[        ] :jni_flutter:checkKotlinGradlePluginConfigurationErrors (Thread[included builds,5,main]) started.
+[        ] > Task :jni_flutter:checkKotlinGradlePluginConfigurationErrors SKIPPED
+[   +4 ms] Skipping task ':jni_flutter:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+[        ] Resolve mutations for :package_info_plus:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+[        ] :package_info_plus:checkKotlinGradlePluginConfigurationErrors (Thread[Execution worker,5,main]) started.
+[        ] > Task :package_info_plus:checkKotlinGradlePluginConfigurationErrors SKIPPED
+[        ] Skipping task ':package_info_plus:checkKotlinGradlePluginConfigurationErrors' as task onlyIf 'errorDiagnostics are present' is false.
+exit code: 0

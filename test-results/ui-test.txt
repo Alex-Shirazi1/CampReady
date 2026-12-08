@@ -1,0 +1,12 @@
+PASS Cold start: animated splash then Welcome
+PASS Guest: Explore → Redwood Grove
+PASS Sign in: validation, then seeded account
+PASS GPS: Use my location shows distances
+PASS Booking: dates → review → request to book
+PASS Trip: open, share & group, invite by email
+PASS Tabs: Saved, Alerts, Profile, Plus
+PASS GPS denied: falls back to destination search
+PASS Deep link while signed out → auth gate with return path
+PASS All 100 routes load without errors
+
+10/10 UI checks passed

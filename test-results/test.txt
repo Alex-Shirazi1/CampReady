@@ -1,0 +1,260 @@
+00:00 +0: loading /home/runner/work/CampReady/CampReady/test/notification_delivery_test.dart
+00:00 +0: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +1: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +2: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +3: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +4: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +5: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +6: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +7: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +8: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +9: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +10: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +11: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +12: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +13: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +14: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a never-completing initializer returns false within the timeout
+00:00 +15: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a failing initializer returns false
+00:00 +16: /home/runner/work/CampReady/CampReady/test/firebase_backend_timeout_test.dart: FirebaseBackend.initialize timeout a completing initializer returns true
+00:01 +17: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: (setUpAll)
+00:01 +17: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: PhotoRepository a small photo is returned as base64
+00:01 +18: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: PhotoRepository cancelling returns null
+00:01 +19: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: PhotoRepository denied camera permission gives a clear message
+00:01 +20: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: PhotoRepository photos over 200 KB are refused
+00:01 +21: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: TripRepository owner view lists answers from current invitees only
+00:01 +22: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: TripRepository invitee who declined no longer sees the trip
+00:01 +23: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: TripRepository a denied response read still shows the invitation
+00:01 +24: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: TripRepository share notice goes to the invitee through the trip
+00:01 +25: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: CampsiteRepository saved ids accept older name-keyed saves
+00:01 +26: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: CampsiteRepository remove also clears an older name-keyed save
+00:01 +27: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: CampsiteRepository search matches name or area, case-insensitive
+00:01 +28: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: AuthRepository sign out still signs out when push cleanup fails
+00:01 +29: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: AuthRepository local mode emits the current user first
+00:01 +30: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: AuthRepository a new display name is saved to the profile
+00:01 +31: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: NotificationRepository load keeps updates for visible trips only
+00:01 +32: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: NotificationRepository enable push reports a denied permission
+00:01 +33: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: NotificationRepository enable push fails when no token is issued
+00:01 +34: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: ProfileRepository reads plan, alerts and photo from the user document
+00:01 +35: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: ProfileRepository defaults to free with alerts on
+00:01 +36: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository location services off
+00:01 +37: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository denied after asking
+00:01 +38: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository permanently denied does not prompt again
+00:01 +39: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository granted returns the position
+00:01 +40: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository a GPS timeout is reported as unavailable
+00:01 +41: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository a slow GPS fix falls back to the last known position
+00:01 +42: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: LocationRepository distance is converted to miles
+00:01 +43: /home/runner/work/CampReady/CampReady/test/repositories/repositories_test.dart: (tearDownAll)
+00:01 +43: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: (setUpAll)
+00:01 +43: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit search narrows the list by name or area
+00:01 +44: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit GPS position sorts campsites nearest first
+00:01 +45: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit denied falls back without distances
+00:01 +46: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit deniedForever falls back without distances
+00:01 +47: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit serviceDisabled falls back without distances
+00:01 +48: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit unavailable falls back without distances
+00:01 +49: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ExploreCubit filters match site type, guests, budget and pets
+00:01 +50: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: SavedCubit load reads saved ids
+00:01 +51: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: SavedCubit save and remove only change the list after the write
+00:01 +52: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: SavedCubit a failed save does not show the campsite as saved
+00:01 +53: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ProfileCubit load reads plan and alert preference
+00:01 +54: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ProfileCubit load with alerts on registers this device for push
+00:01 +55: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ProfileCubit load still works when push is denied
+00:01 +56: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ProfileCubit turning alerts off removes the push token
+00:01 +57: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ProfileCubit denied push permission still saves the preference
+00:01 +58: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: ProfileCubit simulated Plus upgrade is stored
+00:01 +59: /home/runner/work/CampReady/CampReady/test/blocs/explore_saved_profile_test.dart: (tearDownAll)
+00:02 +59: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: (setUpAll)
+00:02 +59: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: load emits loading then the trips
+00:02 +60: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: load failure keeps a readable error
+00:02 +61: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: book creates the trip with real dates
+00:02 +62: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: free plan cannot add a second trip
+00:02 +63: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: a second trip at the same campsite is refused
+00:02 +64: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: changing dates saves and notifies the group
+00:02 +65: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: a failed save leaves the old dates
+00:02 +66: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: invitees cannot change the owner trip
+00:02 +67: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: sharing with your own email is refused
+00:02 +68: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: share stores the invitee and writes the invitation notice
+00:02 +69: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: share returns a warning when only the notice fails
+00:02 +70: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: declining removes the shared trip from the list
+00:02 +71: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: accepting marks the invitee as joined
+00:02 +72: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: remove deletes only that trip
+00:02 +73: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: revoke clears the invitees
+00:02 +74: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: offline copy keeps the dates it was saved with
+00:02 +75: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: owner sees each invitee answer
+00:02 +76: /home/runner/work/CampReady/CampReady/test/blocs/trips_cubit_test.dart: (tearDownAll)
+00:02 +76: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: (setUpAll)
+00:02 +76: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: starts unknown until the session is restored
+00:02 +77: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: restored session emits authenticated
+00:02 +78: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: no session emits unauthenticated
+00:02 +79: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: sign in success saves the profile
+00:02 +80: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: wrong password emits the readable error
+00:02 +81: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: a profile write failure does not fail sign up
+00:02 +82: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: network error on sign up shows a connection message
+00:02 +83: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: sign out goes through the repository
+00:02 +84: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: display name change emits the updated user
+00:02 +85: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: display name failure keeps the user and reports it
+00:02 +86: /home/runner/work/CampReady/CampReady/test/blocs/auth_bloc_test.dart: (tearDownAll)
+00:02 +86: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: start sets the campsite and alert choice
+00:02 +87: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: accepts an upcoming two-night stay
+00:02 +88: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: arrival today is allowed
+00:02 +89: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: rejects past dates and keeps the earlier choice
+00:02 +90: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: rejects checkout on or before arrival
+00:02 +91: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: rejects stays longer than 14 nights
+00:02 +92: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: edit keeps the trip being changed
+00:02 +93: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: stay labels across months and years
+00:02 +94: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: nights are counted across daylight saving changes
+00:02 +95: /home/runner/work/CampReady/CampReady/test/blocs/booking_cubit_test.dart: stay survives a map round-trip
+00:03 +96: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: (setUpAll)
+00:03 +96: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: start loads the saved updates
+00:03 +97: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: a foreground push is added on top and marked onMessage
+00:03 +98: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: a tapped notification is marked onMessageOpenedApp
+00:03 +99: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: the message that launched the app is handled as a background message
+00:03 +100: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: messages after sign out are ignored
+00:03 +101: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: a failed load keeps the list and reports it
+00:03 +102: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: remote messages carry the trip id for routing
+00:03 +103: /home/runner/work/CampReady/CampReady/test/blocs/notifications_bloc_test.dart: (tearDownAll)
+00:08 +103: /home/runner/work/CampReady/CampReady/test/routes_test.dart: (setUpAll)
+00:08 +103: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /guide
+00:10 +104: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth cold start plays the splash, then welcome
+00:10 +105: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth cold start plays the splash, then welcome
+00:10 +106: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /splash
+00:10 +107: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /splash
+00:10 +108: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth restored session skips welcome
+00:10 +109: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth restored session skips welcome
+00:10 +110: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /signin
+00:10 +111: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth guest can explore but saving asks to sign in
+00:11 +112: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth guest can explore but saving asks to sign in
+00:11 +113: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth guest can explore but saving asks to sign in
+00:11 +114: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /signup
+00:11 +115: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:11 +116: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:11 +117: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:11 +118: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:11 +119: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:11 +120: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:11 +121: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign-up validates every field
+00:12 +122: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /authgate
+00:12 +123: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth wrong password shows a clear error
+00:12 +124: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth wrong password shows a clear error
+00:12 +125: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth wrong password shows a clear error
+00:12 +126: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth wrong password shows a clear error
+00:12 +127: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /search
+00:12 +128: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth forgot password sends the reset email
+00:12 +129: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /filters
+00:12 +130: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign out clears the account and returns to welcome
+00:13 +131: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign out clears the account and returns to welcome
+00:13 +132: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Start and auth sign out clears the account and returns to welcome
+00:13 +133: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /guestdetail
+00:13 +134: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /guestdetail
+00:13 +135: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Location denied falls back to a destination search
+00:13 +136: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Location denied falls back to a destination search
+00:13 +137: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /ridge
+00:13 +138: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Location deniedForever falls back to a destination search
+00:13 +139: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Location deniedForever falls back to a destination search
+00:13 +140: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /ridgeconfirmed
+00:14 +141: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Location serviceDisabled falls back to a destination search
+00:14 +142: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /ridgetrip
+00:14 +143: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Saved campsites save and unsave are stored in Firestore
+00:14 +144: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Saved campsites save and unsave are stored in Firestore
+00:14 +145: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /weather
+00:14 +146: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Saved campsites removing one saved campsite keeps the other
+00:14 +147: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Saved campsites removing one saved campsite keeps the other
+00:14 +148: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /closures
+00:14 +149: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Sync a trip shared from another device shows on the Trips tab
+00:14 +150: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Sync a trip shared from another device shows on the Trips tab
+00:14 +151: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /unknownretry
+00:14 +152: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera taking a photo saves it to the profile
+00:15 +153: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera taking a photo saves it to the profile
+00:15 +154: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera taking a photo saves it to the profile
+00:15 +155: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera taking a photo saves it to the profile
+00:15 +156: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /notifprompt
+00:15 +157: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera a denied camera shows why and saves nothing
+00:15 +158: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera a denied camera shows why and saves nothing
+00:15 +159: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /trips
+00:15 +160: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera cancelling the picker changes nothing
+00:15 +161: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Camera cancelling the picker changes nothing
+00:15 +162: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /tripconditions
+00:15 +163: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +164: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +165: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +166: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +167: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +168: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +169: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +170: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +171: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:16 +172: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking dates come from the date picker and create a trip
+00:17 +173: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /alerts
+00:17 +174: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +175: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +176: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +177: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +178: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +179: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +180: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking Plus members book with no service fee
+00:17 +181: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /profilesaved
+00:17 +182: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:17 +183: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:17 +184: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:18 +185: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:18 +186: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:18 +187: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:18 +188: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the fee popup can lead to Plus
+00:18 +189: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /subscription
+00:18 +190: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:18 +191: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:18 +192: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:18 +193: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:18 +194: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:19 +195: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:19 +196: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking the free plan allows one trip, then shows Plus
+00:19 +197: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /loading
+00:19 +198: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking editing dates on a removed trip keeps the old plan
+00:19 +199: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking editing dates on a removed trip keeps the old plan
+00:19 +200: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking editing dates on a removed trip keeps the old plan
+00:19 +201: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking editing dates on a removed trip keeps the old plan
+00:19 +202: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Booking editing dates on a removed trip keeps the old plan
+00:19 +203: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /those-dates-are-unavailable
+00:19 +204: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Map the map shows where you are
+00:19 +205: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Map the map shows where you are
+00:19 +206: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /booking-response
+00:19 +207: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Invites an invite leaves Alerts once it is accepted
+00:20 +208: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Invites an invite leaves Alerts once it is accepted
+00:20 +209: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Invites an invite leaves Alerts once it is accepted
+00:20 +210: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Invites an invite leaves Alerts once it is accepted
+00:20 +211: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Invites an invite leaves Alerts once it is accepted
+00:20 +212: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /this-invitation-is-unavailable
+00:20 +213: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Taps a double tap opens a campsite once, and Back goes home
+00:20 +214: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Taps a double tap opens a campsite once, and Back goes home
+00:20 +215: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Taps a double tap opens a campsite once, and Back goes home
+00:20 +216: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Taps a double tap opens a campsite once, and Back goes home
+00:20 +217: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /download-failed
+00:20 +218: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back Back walks up to the parent screens of a trip
+00:20 +219: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back Back walks up to the parent screens of a trip
+00:20 +220: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back Back walks up to the parent screens of a trip
+00:20 +221: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /your-offline-copy-is-older
+00:21 +222: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back on iPhone, swiping right from mid-screen goes back
+00:21 +223: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back on iPhone, swiping right from mid-screen goes back
+00:21 +224: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back on iPhone, swiping right from mid-screen goes back
+00:21 +225: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back on iPhone, swiping right from mid-screen goes back
+00:21 +226: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /location-permission
+00:21 +227: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back Back opens the parent when it is not underneath
+00:21 +228: /home/runner/work/CampReady/CampReady/test/app_flow_test.dart: Back Back opens the parent when it is not underneath
+00:21 +229: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /demo-payment-response
+00:21 +230: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /enter-a-display-name
+00:21 +231: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Every named route renders /splash-ready
+00:21 +232: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +233: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +234: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +235: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +236: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +237: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +238: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:21 +239: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:22 +240: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:22 +241: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links signed out, a trip link asks to sign in and comes back
+00:22 +242: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links an unknown trip shows that it is no longer available
+00:22 +243: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links an invitee opening owner screens sees the invitation
+00:22 +244: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links an unknown campsite falls back to Explore
+00:22 +245: /home/runner/work/CampReady/CampReady/test/routes_test.dart: Deep links old flat paths still open the right screen
+00:22 +246: /home/runner/work/CampReady/CampReady/test/routes_test.dart: (tearDownAll)
+00:22 +246: All tests passed!
